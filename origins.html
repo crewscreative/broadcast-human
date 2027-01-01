@@ -55,6 +55,9 @@
 <section id="prophets"><div class="in">
   <h2>One family of scrolls, different verdicts</h2>
   <p>How five related faiths see the main figures. Within each faith, views differ.</p>
+  <h3>Where the lines part</h3>
+  <p>Each line is a faith, read top to bottom. A large dot is a central figure, a small dot a prophet or honored one, ✕ a figure not accepted. A line stops at the last figure it holds to.</p>
+  <div class="scroll"><svg id="lines" viewBox="0 0 900 700" style="min-width:640px; width:100%;" role="img" aria-label="Five faiths branching through the prophets. The table below gives the same information."></svg></div>
   <div class="key"><span class="C">Central</span><span class="P">Prophet</span><span class="H">Honored</span><span class="N">Not accepted</span><span class="O">Not a main figure</span></div>
   <div class="scroll"><table id="matrix"></table></div>
   <p><strong>Zarathustra</strong> stands on a separate line: the prophet of Zoroastrianism, who taught of one wise lord, Ahura Mazda, a struggle between truth and the lie, and a final renewal. Many scholars think these ideas influenced later Jewish thought about angels, judgment and resurrection; how much is debated.</p>
@@ -155,6 +158,23 @@
   ];
   $('matrix').innerHTML = '<tr><th>Figure</th><th>Judaism</th><th>Christianity</th><th>Islam</th><th>Samaritan</th><th>Mandaean</th></tr>' +
     M.map(function (r) { return '<tr><td>' + r[0] + '</td>' + r.slice(1).map(function (k) { return '<td class="' + k + '">' + label[k] + '</td>'; }).join('') + '</tr>'; }).join('');
+
+
+  var F = [['Samaritan',4,'#8A6F12',250],['Mandaean',5,'#8E5BB5',380],['Judaism',1,'#2A5F9E',510],['Christianity',2,'#C0392B',640],['Islam',3,'#3F8F5B',770]];
+  var Y = function (i) { return 110 + i * 60; }, out = '';
+  M.forEach(function (r, i) { out += '<line x1="0" x2="880" y1="' + Y(i) + '" y2="' + Y(i) + '" stroke="#ECEAE5"/><text x="0" y="' + (Y(i) - 8) + '" font-size="15" font-weight="700" fill="#101216">' + r[0] + '</text>'; });
+  F.forEach(function (f) {
+    var last = 0; M.forEach(function (r, i) { if ('CPH'.indexOf(r[f[1]]) > -1) last = i; });
+    out += '<path d="M510 45 C510 80 ' + f[3] + ' 70 ' + f[3] + ' ' + Y(0) + ' L' + f[3] + ' ' + Y(last) + '" fill="none" stroke="' + f[2] + '" stroke-width="5" stroke-linecap="round"/>';
+    M.forEach(function (r, i) {
+      var k = r[f[1]], cx = f[3], cy = Y(i);
+      if (k === 'C') out += '<circle cx="' + cx + '" cy="' + cy + '" r="13" fill="' + f[2] + '"/>';
+      else if (k === 'P' || k === 'H') out += '<circle cx="' + cx + '" cy="' + cy + '" r="8" fill="#fff" stroke="' + f[2] + '" stroke-width="4"/>';
+      else if (k === 'N') out += '<circle cx="' + cx + '" cy="' + cy + '" r="10" fill="#fff"/><path d="M' + (cx - 6) + ' ' + (cy - 6) + 'l12 12m0-12l-12 12" stroke="' + f[2] + '" stroke-width="3"/>';
+    });
+    out += '<text x="' + f[3] + '" y="' + (Y(9) + 45) + '" font-size="15" font-weight="700" text-anchor="middle" fill="' + f[2] + '">' + f[0] + '</text>';
+  });
+  $('lines').innerHTML = '<circle cx="510" cy="45" r="9" fill="#101216"/><text x="510" y="24" font-size="13" text-anchor="middle" fill="#5F6165">Shared beginnings</text>' + out;
 
   var cards = function (id, list) { $(id).innerHTML = list.map(function (c) { return '<div class="card"><h3>' + c[0] + '</h3><p>' + c[1] + '</p></div>'; }).join(''); };
   cards('pantheons', [
