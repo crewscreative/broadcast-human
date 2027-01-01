@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Broadcast Human — The Full Spectrum</title>
-<meta name="description" content="Broadcast Human is sixty-five ways to come alive — in your body, your relationships, your mind, and the sky above all of it.">
+<meta name="description" content="Broadcast Human is sixty-five ways to come alive — in your body, your relationships, your mind, and the sky above all of it, with a Frequency Room, Symbol Library and Herbal Library.">
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; }
@@ -56,6 +56,9 @@
   #herobar .dot[aria-current="true"] { background:#fff; }
   #heropause { background:rgba(0,0,0,.35); color:#fff; border:1px solid rgba(255,255,255,.5); border-radius:100px; padding:6px 14px; font-size:13px; cursor:pointer; margin-left:12px; }
   @media (max-width:600px) { #hero { height:700px; } #herotext { padding:0 24px; } #herotext p { font-size:17px; } }
+  .inside { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:16px; }
+  .inside a { display:flex; flex-direction:column; gap:12px; padding:30px; border-radius:8px; color:#FFFFFF; text-decoration:none; }
+  .inside strong { font-size:20px; } .inside span { font-size:15px; }
 </style>
 </head>
 <body>
@@ -82,10 +85,25 @@
     <div id="herotext">
       <div class="kicker">A Cinematic Field Guide To Being Alive</div>
       <h1>The full spectrum<br>of being human.</h1>
-      <p>Broadcast Human is sixty-five ways to come alive — in your body, your relationships, your mind, and the sky above all of it. No app to download. No streak to keep. Just the next thing to go do.</p>
-      <div class="cta"><a class="go" href="#start">Start Somewhere ↓</a><span>7 FREQUENCIES · 65 EXPERIENCES · 1 LIFE</span></div>
+      <p>Broadcast Human is sixty-five ways to come alive — in your body, your relationships, your mind, and the sky above all of it. With a tone room, a symbol library and an herbal library to explore. No app to download. No streak to keep.</p>
+      <div class="cta"><a class="go" href="#start">Start Somewhere ↓</a><span>65 EXPERIENCES · 256 SYMBOLS · 30 HERBS</span></div>
     </div>
     <div id="herobar"><button type="button" class="dot" aria-label="Show slide 1"></button><button type="button" class="dot" aria-label="Show slide 2"></button><button type="button" class="dot" aria-label="Show slide 3"></button><button type="button" id="heropause">Pause</button></div>
+  </div>
+
+  <div id="explore" style="padding:60px 40px; box-sizing:border-box;">
+    <div style="max-width:900px; margin:0 auto;">
+      <div style="font-size:12px; letter-spacing:3px; text-transform:uppercase; color:#4F5D66; margin-bottom:16px;">What’s Inside</div>
+      <h2 style="font-size:28px; margin:0 0 30px; font-weight:700; color:#141A26;">Feel it, hear it, read it, go do it.</h2>
+      <div class="inside">
+        <a href="#start" style="background:#35597D"><svg viewBox="0 0 44 44" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 38S6 28 6 17a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 11-16 21-16 21z"/></svg><strong>Check in</strong><span>Pick how you feel. Sixteen feelings, each with four things to try.</span></a>
+        <a href="#spectrum" style="background:#554A48"><svg viewBox="0 0 44 44" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h32M6 18h32M6 26h32M6 34h32"/></svg><strong>The Spectrum</strong><span>Sixty-five experiences across seven frequencies, from body to cosmos.</span></a>
+        <a href="#quick" style="background:#8A6428"><svg viewBox="0 0 44 44" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="22" r="17"/><path d="M22 12v10l7 5"/></svg><strong>Two-minute starts</strong><span>Breathe, step outside, write one true sentence.</span></a>
+        <a href="frequency.html" style="background:#232F5C"><svg viewBox="0 0 44 44" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h6l4-12 7 26 6-20 4 6h9"/></svg><strong>Frequency Room</strong><span>Tones with color and moving light, Rife tones, live voice view and guided practice.</span></a>
+        <a href="symbols.html" style="background:#52487A"><svg viewBox="0 0 44 44" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="22" r="18"/><path d="M22 7l13 23H9z"/></svg><strong>Symbol Library</strong><span>256 symbols with meaning, origin and history, plus picture matching.</span></a>
+        <a href="herbs.html" style="background:#2F5249"><svg viewBox="0 0 44 44" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 34C8 16 20 8 37 7c0 18-9 29-23 27M7 39c5-11 12-18 22-24"/></svg><strong>Herbal Library</strong><span>30 herbs by body system, with traditional uses and cautions. Education only.</span></a>
+      </div>
+    </div>
   </div>
 
   <div id="start" style="width:100%; box-sizing:border-box; background:#FFFFFF; padding:60px 40px;">
@@ -121,7 +139,7 @@
     </div>
   </div>
 
-  <div style="padding:60px 40px; box-sizing:border-box;">
+  <div id="quick" style="padding:60px 40px; box-sizing:border-box;">
     <div style="max-width:1160px; margin:0 auto;">
       <div style="font-size:12px; letter-spacing:3px; text-transform:uppercase; color:#4F5D66; margin-bottom:16px;">No Time To Think About It</div>
       <h2 style="font-size:28px; margin:0 0 30px; font-weight:700; color:#141A26;">Start in the next two minutes.</h2>
@@ -464,7 +482,7 @@
     <div style="max-width:900px; margin:0 auto;">
       <div style="font-size:12px; letter-spacing:3px; text-transform:uppercase; color:#4F5D66; margin-bottom:16px;">About</div>
       <h2 style="font-size:28px; margin:0 0 30px; font-weight:700; color:#141A26;">Less watching. More living.</h2>
-      <p style="font-size:16px; color:#3C4A53; max-width:700px; margin:0;">Broadcast Human is a cinematic media project about the wisdom of doing. This field guide is where it starts: small, real things to try in your body, your relationships, your mind and under the open sky.</p>
+      <p style="font-size:16px; color:#3C4A53; max-width:700px; margin:0;">Broadcast Human is a cinematic media project about the wisdom of doing. This field guide is where it starts: small, real things to try in your body, your relationships, your mind and under the open sky. Alongside it are a Frequency Room for sound and color, a Symbol Library and an Herbal Library for the curious.</p>
       <p style="font-size:16px; color:#3C4A53; max-width:700px; margin:30px 0 0;">We’re Bridgett and Kris, a husband-and-wife team in Tacoma, Washington. Kris is behind the camera for video and photo. Bridgett is a creative business consultant who designs and builds the systems behind the work.</p>
     </div>
   </div>
