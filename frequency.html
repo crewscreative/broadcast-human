@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frequency Room — Broadcast Human</title>
+<meta name="description" content="Answer three questions, get a color and a tone, and sit with it for a few minutes.">
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; color:#101216; line-height:1.5; }
+  button, input { font:inherit; }
+  header { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:20px 40px; border-bottom:1px solid #ECEAE5; }
+  header a { color:inherit; text-decoration:none; font-size:14px; }
+  .brand { font-weight:700; letter-spacing:2px; text-transform:uppercase; }
+  main { max-width:760px; margin:0 auto; padding:0 24px 60px; }
+  section { padding-top:60px; }
+  h1 { font-size:clamp(32px,6vw,48px); margin:0 0 30px; letter-spacing:-1px; }
+  h2 { font-size:24px; margin:0 0 30px; }
+  p { color:#4A4C50; margin:0 0 30px; }
+  .row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .pill { background:#fff; color:#101216; border:1px solid #D9D7D2; border-radius:100px; padding:10px 20px; cursor:pointer; }
+  .pill[aria-pressed="true"] { background:#101216; color:#fff; border-color:#101216; }
+  #stage { border-radius:12px; padding:60px 24px; text-align:center; border:1px solid #ECEAE5; transition:background .6s; }
+  #dot { width:120px; height:120px; border-radius:50%; margin:0 auto 30px; transition:background .6s, box-shadow .6s; }
+  #hz { font-size:48px; font-weight:800; font-variant-numeric:tabular-nums; }
+  #play { background:#101216; color:#fff; border:none; border-radius:4px; padding:14px 40px; font-weight:700; cursor:pointer; }
+  label { display:block; font-size:14px; font-weight:700; margin:30px 0 8px; }
+  input[type=range] { width:100%; }
+  input[type=number] { width:110px; padding:8px; border:1px solid #D9D7D2; border-radius:6px; }
+  .note { font-size:14px; background:#F6F4EF; border-radius:10px; padding:20px; margin:60px 0 0; }
+</style>
+</head>
+<body>
+<header><a class="brand" href="./">Broadcast Human</a><a href="./">← Back to the field guide</a></header>
+<main>
+  <section>
+    <h1>Frequency Room</h1>
+    <p>Answer three questions. Get a color and a tone. Sit with it.</p>
+    <div id="guide" aria-live="polite">
+      <h2 id="q"></h2>
+      <div class="row" id="answers"></div>
+    </div>
+  </section>
+  <section>
+    <h2 id="match">Or pick your own</h2>
+    <p id="why">Choose a color below, or turn the dial to any tone.</p>
+    <div id="stage">
+      <div id="dot"></div>
+      <div id="hz"></div>
+      <p id="name"></p>
+      <button id="play" type="button">Play</button>
+      <p id="status" aria-live="polite" style="margin:16px 0 0;">Stopped</p>
+    </div>
+    <div class="row" id="presets" style="margin-top:30px;"></div>
+    <label for="dial">Frequency (20 to 2000 Hz)</label>
+    <input type="range" id="dial" min="20" max="2000" step="1">
+    <input type="number" id="num" min="20" max="2000" step="1" aria-label="Frequency in hertz">
+    <label for="vol">Volume</label>
+    <input type="range" id="vol" min="0" max="100" value="25">
+    <label>Wave</label>
+    <div class="row" id="waves">
+      <button type="button" class="pill" data-w="sine" aria-pressed="true">Soft (sine)</button>
+      <button type="button" class="pill" data-w="square" aria-pressed="false">Buzzy (square)</button>
+    </div>
+    <label>Session length</label>
+    <div class="row" id="mins">
+      <button type="button" class="pill" data-m="2" aria-pressed="true">2 min</button>
+      <button type="button" class="pill" data-m="5" aria-pressed="false">5 min</button>
+      <button type="button" class="pill" data-m="10" aria-pressed="false">10 min</button>
+    </div>
+    <div class="note"><strong>For reflection and relaxation only.</strong> This is not a medical device and it does not treat, diagnose or cure anything. There is no reliable evidence that Rife machines work as a treatment. The tones here are popular “solfeggio” numbers paired with chakra colors by tradition, not science. Please don’t delay or replace medical care. Keep the volume low, especially on headphones, and don’t use this while driving.</div>
+  </section>
+</main>
+<script>
+(function () {
+  var F = [
+    { k:'Root', hz:396, c:'#C0392B', feel:'Steady and grounded', act:'Stand barefoot while it plays.' },
+    { k:'Sacral', hz:417, c:'#E67E22', feel:'Playful and creative', act:'Doodle or move however you like.' },
+    { k:'Solar Plexus', hz:528, c:'#E1B000', feel:'Bold and capable', act:'Name one thing you will finish today.' },
+    { k:'Heart', hz:639, c:'#3F8F5B', feel:'Open and connected', act:'Think of someone you could call.' },
+    { k:'Throat', hz:741, c:'#2F6FB0', feel:'Honest and heard', act:'Say one true sentence out loud.' },
+    { k:'Third Eye', hz:852, c:'#4B3F9E', feel:'Clear and focused', act:'Close your eyes and notice what comes up.' },
+    { k:'Crown', hz:963, c:'#8E5BB5', feel:'Wide open and in awe', act:'Look at the sky.' }
+  ];
+  var Q = [
+    ['Where is your attention right now?', [['My body',[0,1]],['My to-do list',[2,5]],['Someone else',[3,4]],['The big picture',[5,6]]]],
+    ['How would you like to feel?', F.map(function (f, i) { return [f.feel,[i,i,i]]; })],
+    ['What sounds good next?', [['Moving',[0,1]],['Making or doing',[1,2]],['Talking',[3,4]],['Being quiet',[5,6]]]]
+  ];
+  var $ = function (id) { return document.getElementById(id); };
+  var hz = 528, wave = 'sine', mins = 2, ctx, osc, gain, timer, step = 0, score = [0,0,0,0,0,0,0];
+
+  function near() { return F.reduce(function (a, b) { return Math.abs(b.hz - hz) < Math.abs(a.hz - hz) ? b : a; }); }
+  function level() { return ($('vol').value / 100) * (wave === 'square' ? 0.06 : 0.2); }
+  function paint() {
+    var f = near(), exact = f.hz === hz;
+    $('hz').textContent = hz + ' Hz';
+    $('name').textContent = exact ? f.k + ' · ' + f.feel : 'Your own tone · color borrowed from ' + f.k;
+    $('dot').style.background = f.c; $('dot').style.boxShadow = '0 0 60px ' + f.c;
+    $('stage').style.background = f.c + '14';
+    $('dial').value = hz; if (document.activeElement !== $('num')) { $('num').value = hz; }
+    [].forEach.call($('presets').children, function (b, i) { b.setAttribute('aria-pressed', F[i].hz === hz); });
+    if (osc) { osc.frequency.setTargetAtTime(hz, ctx.currentTime, 0.05); }
+  }
+  function setHz(v) { hz = Math.min(2000, Math.max(20, Math.round(v))); paint(); }
+  function stop(msg) {
+    clearTimeout(timer);
+    if (osc) { gain.gain.setTargetAtTime(0, ctx.currentTime, 0.1); osc.stop(ctx.currentTime + 0.5); osc = null; }
+    $('play').textContent = 'Play'; $('status').textContent = msg || 'Stopped';
+  }
+  function play() {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    ctx.resume();
+    osc = ctx.createOscillator(); gain = ctx.createGain();
+    osc.type = wave; osc.frequency.value = hz;
+    gain.gain.setValueAtTime(0, ctx.currentTime); gain.gain.setTargetAtTime(level(), ctx.currentTime, 0.4);
+    osc.connect(gain); gain.connect(ctx.destination); osc.start();
+    timer = setTimeout(function () { stop('Session complete.'); }, mins * 60000);
+    $('play').textContent = 'Stop'; $('status').textContent = 'Playing for ' + mins + ' minutes';
+  }
+  function pill(text, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = 'pill'; b.textContent = text; b.onclick = fn; return b; }
+  function ask() {
+    var box = $('answers'); box.textContent = '';
+    if (step === Q.length) {
+      var f = F[score.indexOf(Math.max.apply(null, score))];
+      $('q').textContent = 'Your match: ' + f.k;
+      box.appendChild(pill('Start over', function () { step = 0; score = [0,0,0,0,0,0,0]; ask(); }));
+      $('match').textContent = f.k + ', ' + f.hz + ' Hz'; $('why').textContent = f.act; setHz(f.hz);
+      $('stage').scrollIntoView({ behavior:'smooth', block:'center' });
+      return;
+    }
+    $('q').textContent = (step + 1) + ' of 3: ' + Q[step][0];
+    Q[step][1].forEach(function (a) {
+      box.appendChild(pill(a[0], function () { a[1].forEach(function (i) { score[i]++; }); step++; ask(); }));
+    });
+  }
+  F.forEach(function (f) { $('presets').appendChild(pill(f.k, function () { $('match').textContent = f.k + ', ' + f.hz + ' Hz'; $('why').textContent = f.act; setHz(f.hz); })); });
+  $('dial').oninput = function () { setHz(this.value); };
+  $('num').onchange = function () { setHz(this.value || hz); this.value = hz; };
+  $('vol').oninput = function () { if (osc) { gain.gain.setTargetAtTime(level(), ctx.currentTime, 0.05); } };
+  $('play').onclick = function () { if (osc) { stop(); } else { play(); } };
+  function choose(id, set) {
+    [].forEach.call($(id).children, function (b) {
+      b.onclick = function () {
+        [].forEach.call($(id).children, function (o) { o.setAttribute('aria-pressed', o === b); });
+        set(b);
+        if (osc) { stop(); play(); }
+      };
+    });
+  }
+  choose('waves', function (b) { wave = b.getAttribute('data-w'); });
+  choose('mins', function (b) { mins = +b.getAttribute('data-m'); });
+  paint(); ask();
+})();
+</script>
+</body>
+</html>
