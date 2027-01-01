@@ -12,7 +12,7 @@
   button { font-family: inherit; }
   .photo { display:block; width:100%; height:clamp(240px,38vw,460px); object-fit:cover; border-radius:10px; margin:0 0 30px; }
   html { scroll-behavior:smooth; }
-  a[href^="#"] { color:inherit; text-decoration:none; }
+  a[href^="#"]:not([style*="background"]) { color:inherit; } a[href^="#"] { text-decoration:none; }
   .tool { display:flex; flex-direction:column; align-items:flex-start; text-align:left; gap:6px; background:#FFFFFF; border:1px solid #ECEAE5; border-radius:10px; padding:22px; cursor:pointer; color:#101216; }
   .tool:hover, .tool:focus-visible { border-color:#2F6FB0; }
   .tool .t { font-size:15px; font-weight:700; }
@@ -40,7 +40,7 @@
       <span style="font-weight:700; font-size:15px; letter-spacing:2px; text-transform:uppercase;">Broadcast Human</span>
     </div>
     <div style="display:flex; gap:28px; font-size:13px; color:#5F6165; letter-spacing:0.5px; flex-wrap:wrap;">
-      <a href="#spectrum">The Spectrum</a><a href="#about">About</a>
+      <a href="#spectrum">The Spectrum</a><a href="#about">About</a><a href="#contact">Contact</a>
     </div>
   </div>
 
@@ -423,6 +423,16 @@
       <div style="font-size:12px; letter-spacing:3px; text-transform:uppercase; color:#5F6165; margin-bottom:16px;">About</div>
       <h2 style="font-size:28px; margin:0 0 30px; font-weight:700; color:#101216;">Less watching. More living.</h2>
       <p style="font-size:16px; color:#4A4C50; max-width:700px; margin:0;">Broadcast Human is a cinematic media project about the wisdom of doing. This field guide is where it starts: small, real things to try in your body, your relationships, your mind and under the open sky.</p>
+      <p style="font-size:16px; color:#4A4C50; max-width:700px; margin:30px 0 0;">We’re Bridgett and Kris, a husband-and-wife team in Tacoma, Washington. Kris is behind the camera for video and photo. Bridgett is a creative business consultant who designs and builds the systems behind the work.</p>
+    </div>
+  </div>
+
+  <div id="contact" style="padding:60px 40px; background:#F6F4EF;">
+    <div style="max-width:900px; margin:0 auto;">
+      <div style="font-size:12px; letter-spacing:3px; text-transform:uppercase; color:#5F6165; margin-bottom:16px;">Contact</div>
+      <h2 style="font-size:28px; margin:0 0 30px; font-weight:700; color:#101216;">Tell us what you went and did.</h2>
+      <a class="act" style="margin:0;" href="mailto:crewscreative253@gmail.com?subject=Broadcast%20Human">Email us</a>
+      <p style="font-size:15px; color:#4A4C50; margin:16px 0 0;">crewscreative253@gmail.com</p>
     </div>
   </div>
 
@@ -437,7 +447,7 @@
         <div style="font-size:12px; color:#6B6D72; margin-top:10px;">Photos from <a href="https://www.pexels.com" style="color:#2A5F9E;">Pexels</a></div>
       </div>
       <div style="font-size:13px; color:#6B6D72; display:flex; gap:28px; flex-wrap:wrap;">
-        <a href="#spectrum">The Spectrum</a><a href="#about">About</a>
+        <a href="#spectrum">The Spectrum</a><a href="#about">About</a><a href="#contact">Contact</a>
       </div>
     </div>
   </div>
