@@ -20,14 +20,14 @@
   .row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
   .pill { background:#fff; color:#101216; border:1px solid #D9D7D2; border-radius:100px; padding:10px 20px; cursor:pointer; }
   .pill[aria-pressed="true"] { background:#101216; color:#fff; border-color:#101216; }
-  #stage { border-radius:12px; padding:30px 24px 60px; text-align:center; border:1px solid #ECEAE5; transition:background .6s; }
-  html, body { overflow-x:clip; }
-  #vizwrap { position:relative; width:100vw; height:clamp(360px,56vw,86vh); margin:0 0 30px calc(50% - 50vw); background:#000; }
-  #viz { display:block; width:100%; height:100%; background:#000; }
-  #vizbar { position:absolute; right:16px; bottom:16px; display:flex; gap:8px; }
+  #stage { border-radius:12px; padding:24px 24px 60px; text-align:center; border:1px solid #ECEAE5; transition:background .6s; }
+  #vizwrap { position:relative; margin:0 auto 30px; }
+  #viz { display:block; width:100%; aspect-ratio:1; border-radius:10px; background:#000; }
+  #vizbar { position:absolute; right:12px; bottom:12px; display:flex; gap:8px; }
   #vizbar button { background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.35); border-radius:100px; padding:8px 16px; font-size:14px; cursor:pointer; }
-  #vizwrap:fullscreen, #vizwrap.big { width:100vw; height:100vh; margin:0; }
-  #vizwrap.big { position:fixed; inset:0; z-index:10; height:100dvh; }
+  #vizwrap:fullscreen, #vizwrap.big { display:flex; align-items:center; justify-content:center; background:#000; margin:0; }
+  #vizwrap.big { position:fixed; inset:0; z-index:10; }
+  #vizwrap:fullscreen #viz, #vizwrap.big #viz { width:min(100vw,100vh); border-radius:0; }
   #scope { display:block; width:100%; max-width:560px; height:130px; margin:0 auto; background:#14161B; border-radius:10px; }
   #hz { font-size:48px; font-weight:800; font-variant-numeric:tabular-nums; }
   #play { background:#101216; color:#fff; border:none; border-radius:4px; padding:14px 40px; font-weight:700; cursor:pointer; }
@@ -84,9 +84,8 @@
     <p id="why">Choose a color below, or turn the dial to any tone.</p>
     <p style="margin-top:-14px;"><a href="#about" style="color:#2A5F9E;">Read about this tone and try the guided practice</a></p>
     <p style="font-size:14px;">Bright moving visuals and sound ahead. Start with the volume low, and read the <a href="#safety" style="color:#2A5F9E;">safety note</a>.</p>
-    <div id="vizwrap"><canvas id="viz" aria-hidden="true"></canvas><div id="vizbar"><button id="vplay" type="button">Play</button><button id="full" type="button">Full screen</button></div></div>
     <div id="stage">
-      
+      <div id="vizwrap"><canvas id="viz" aria-hidden="true"></canvas><div id="vizbar"><button id="vplay" type="button">Play</button><button id="full" type="button">Full screen</button></div></div>
       <div class="row" id="looks" style="justify-content:center; margin-bottom:30px;"><button type="button" class="pill" data-l="light" aria-pressed="true">Light show</button><button type="button" class="pill" data-l="geo" aria-pressed="false">Geometry</button></div>
       <canvas id="scope" role="img" aria-label="Live sound wave"></canvas>
       <p id="scopenote" style="font-size:13px; margin:8px 0 30px;">Live wave. Press Play, or show your voice.</p>
@@ -244,27 +243,11 @@
     var h = max === c[0] ? (c[1] - c[2]) / span : max === c[1] ? 2 + (c[2] - c[0]) / span : 4 + (c[0] - c[1]) / span;
     return (h * 60 + 360) % 360;
   }
-  // A field of points drifting toward you, to give the picture depth.
-  var STARS = [];
-  function newStar(z) { return { x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: z || 1 }; }
-  for (var n0 = 0; n0 < 320; n0++) { STARS.push(newStar(0.08 + Math.random() * 0.92)); }
-  function stars(W, H, base, dt) {
-    STARS.forEach(function (st, i) {
-      if (!still) { st.z -= dt / 1000 * (0.035 + 0.22 * loud); }
-      var x = st.x / st.z * W * 0.22, y = st.y / st.z * H * 0.22;
-      if (st.z < 0.06 || Math.abs(x) > W / 2 || Math.abs(y) > H / 2) { STARS[i] = newStar(); return; }
-      var near = 1 - st.z, dot = Math.max(1, near * near * Math.min(W, H) / 150);
-      g.fillStyle = 'hsla(' + ((base + i % 5 * 18) % 360) + ',90%,75%,' + (0.15 + 0.75 * near) + ')';
-      g.beginPath(); g.arc(x, y, dot, 0, TAU); g.fill();
-    });
-  }
-  function lightShow(W, H, d, peak, which, dt) {
+  function lightShow(size, d, peak, which) {
     var arms = ARMS[which], base = hue(color), time = turn * 6, DOTS = 52;
-    var size = Math.min(W, H), stretch = Math.max(1, Math.min(1.9, W / H));
     loud += (Math.min(1, peak * 6) - loud) * (still ? 1 : 0.12);
-    g.fillStyle = still ? '#000' : 'rgba(0,0,0,0.16)'; g.fillRect(0, 0, W, H);
-    g.save(); g.translate(W / 2, H / 2); g.globalCompositeOperation = 'lighter';
-    stars(W, H, base, dt);
+    g.fillStyle = still ? '#000' : 'rgba(0,0,0,0.16)'; g.fillRect(0, 0, size, size);
+    g.save(); g.translate(size / 2, size / 2); g.rotate(turn); g.globalCompositeOperation = 'lighter';
     var from = 0, span = d ? Math.round(ctx.sampleRate * 0.012) : 0;
     for (var s = 1; d && s < d.length - span; s++) { if (d[s - 1] < 0 && d[s] >= 0) { from = s; break; } }
     for (var i = 1; i <= DOTS; i++) {
@@ -275,8 +258,8 @@
       var shade = (base + 90 * k - 30 + 360) % 360;
       for (var n = 0; n < arms; n++) {
         for (var side = -1; side <= 1; side += 2) {
-          var a = turn + n * TAU / arms + side * (curl + 0.06 + 0.12 * k);
-          var x = r * Math.cos(a) * stretch, y = r * Math.sin(a);
+          var a = n * TAU / arms + side * (curl + 0.06 + 0.12 * k);
+          var x = r * Math.cos(a), y = r * Math.sin(a);
           g.fillStyle = 'hsla(' + shade + ',100%,55%,0.1)'; g.beginPath(); g.arc(x, y, dot * 2.2, 0, TAU); g.fill();
           g.fillStyle = 'hsla(' + shade + ',100%,' + (56 + 16 * loud) + '%,0.85)'; g.beginPath(); g.arc(x, y, dot, 0, TAU); g.fill();
         }
@@ -286,32 +269,20 @@
     $('mode').textContent = 'Light show · ' + arms + ' arms';
   }
   function draw(t) {
-    var ratio = Math.min(window.devicePixelRatio || 1, 2000 / Math.max(1, cv.clientWidth, cv.clientHeight));
-    var W = Math.round(cv.clientWidth * ratio), H = Math.round(cv.clientHeight * ratio);
-    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-    var size = Math.min(W, H);
+    var size = Math.min(1600, Math.round(cv.clientWidth * (window.devicePixelRatio || 1)));
+    if (cv.width !== size) { cv.width = cv.height = size; }
     var source = micStream ? micAn : an, d = null, peak = 0, i;
     if (source) { d = new Float32Array(source.fftSize); source.getFloatTimeDomainData(d); for (i = 0; i < d.length; i++) { peak = Math.max(peak, Math.abs(d[i])); } }
     var sounding = peak > 0.002, which = F.indexOf(near());
     var dt = Math.min(100, t - last || 16); last = t;
     if (!still) { turn += dt / 1000 * (sounding ? 0.05 + hz / 4000 : 0.02); }
     swell += ((sounding ? 1 : 0) - swell) * (still ? 1 : 0.08);
-    if (look === 'light') { lightShow(W, H, d, peak, which, dt); return; }
+    if (look === 'light') { lightShow(size, d, peak, which); return; }
     var breathe = still ? 0 : swell * 0.025 * Math.sin(t / 900);
-    g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
-    g.save(); g.translate(W / 2, H / 2);
-    loud += (Math.min(1, peak * 6) - loud) * (still ? 1 : 0.12);
-    stars(W, H, hue(color), dt);
+    g.fillStyle = '#14161B'; g.fillRect(0, 0, size, size);
+    g.save(); g.translate(size / 2, size / 2);
     g.strokeStyle = lighten(color); g.lineWidth = Math.max(1, size / 420);
     g.shadowColor = color; g.shadowBlur = swell * size / 45;
-    // echoes of the figure recede to both sides when there is room
-    if (W > H * 1.3) {
-      [[0.3, 0.22, 0.3], [0.45, 0.13, 0.15]].forEach(function (echo) {
-        [-1, 1].forEach(function (side) {
-          g.save(); g.globalAlpha = echo[2] + swell * 0.1; g.translate(side * W * echo[0], 0); g.rotate(side * turn); FIGURES[which](H * echo[1]); g.restore();
-        });
-      });
-    }
     g.globalAlpha = 0.65 + swell * 0.35;
     g.save(); g.rotate(turn); FIGURES[which](size * 0.37 * (1 + breathe)); g.restore();
     // the outer ring is the live sound wave wrapped into a circle
@@ -420,7 +391,7 @@
   }
   function line(box, text, bold) { var p = document.createElement('p'); p.textContent = text; if (bold) { p.style.fontWeight = '700'; } box.appendChild(p); }
   function pick(f, title, why) { $('match').textContent = title; $('why').textContent = why; setHz(f); }
-  function show(f, title, why) { pick(f, title, why); if (!osc) { play(); } $('vizwrap').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block:'center' }); }
+  function show(f, title, why) { pick(f, title, why); if (!osc) { play(); } $('stage').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); }
   var curious = false, chose = [], last3 = 0;
   function restart() { step = 0; score = [0,0,0,0,0,0,0]; curious = false; chose = []; ask(); }
   function result(box) {
@@ -663,7 +634,7 @@
       var f = +b.getAttribute('data-hz');
       $('match').textContent = 'Rife tone, ' + f + ' Hz'; $('why').textContent = 'A historical curiosity, not a treatment.';
       setHz(f); if (!osc) { play(); }
-      $('vizwrap').scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+      $('stage').scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
     };
   });
   choose('looks', function (b) { look = b.getAttribute('data-l'); if (still) { draw(0); } });
@@ -689,7 +660,6 @@
     else { wrap.classList.toggle('big'); sized(); }
   };
   document.addEventListener('fullscreenchange', sized);
-  window.addEventListener('resize', function () { if (still) { draw(0); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && wrap.classList.contains('big')) { wrap.classList.remove('big'); sized(); } });
   $('vplay').onclick = function () { $('play').click(); };
   function lights(down) {
