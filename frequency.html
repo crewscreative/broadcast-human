@@ -22,7 +22,9 @@
   .pill[aria-pressed="true"] { background:#101216; color:#fff; border-color:#101216; }
   #stage { border-radius:12px; padding:60px 24px; text-align:center; border:1px solid #ECEAE5; transition:background .6s; }
   #viz { display:block; width:min(380px,100%); aspect-ratio:1; margin:0 auto 30px; border-radius:10px; }
-  #full { background:none; border:none; color:#4A4C50; text-decoration:underline; cursor:pointer; margin-top:16px; }
+  #scope { display:block; width:100%; max-width:560px; height:130px; margin:0 auto; background:#14161B; border-radius:10px; }
+  #full { display:block; margin:16px auto 0; background:none; border:none; color:#4A4C50; text-decoration:underline; cursor:pointer; }
+  #full[hidden] { display:none; }
   #stage:fullscreen { display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:0; overflow:auto; background:#fff !important; }
   #stage:fullscreen #viz { width:min(70vh,90vw); }
   #hz { font-size:48px; font-weight:800; font-variant-numeric:tabular-nums; }
@@ -54,11 +56,15 @@
     <p id="why">Choose a color below, or turn the dial to any tone.</p>
     <div id="stage">
       <canvas id="viz" aria-hidden="true"></canvas>
+      <canvas id="scope" role="img" aria-label="Live sound wave"></canvas>
+      <p id="scopenote" style="font-size:13px; margin:8px 0 30px;">Live wave. Press Play, or show your voice.</p>
       <div id="hz"></div>
       <p id="name" style="margin:0;"></p>
       <p id="mode" style="font-size:13px; margin:0 0 30px;"></p>
       <button id="play" type="button">Play</button>
-      <p id="status" aria-live="polite" style="margin:16px 0 0;">Stopped</p>
+      <p id="status" aria-live="polite" style="margin:16px 0 30px;">Stopped</p>
+      <button id="mic" type="button" class="pill" aria-pressed="false">Show my voice live</button>
+      <p style="font-size:13px; margin:8px 0 0;">Hum or sing and the wave and sand follow you. Sound stays on your device.</p>
       <button id="full" type="button" hidden>Full screen</button>
     </div>
     <div class="row" id="presets" style="margin-top:30px;"></div>
@@ -150,7 +156,7 @@
     tune();
     var size = Math.round(cv.clientWidth * (window.devicePixelRatio || 1));
     if (cv.width !== size) { cv.width = cv.height = size; }
-    var jitter = still ? 0 : (osc || voices.length ? 0.018 : 0.004);
+    var jitter = still ? 0 : (osc || voices.length || singing ? 0.018 : 0.004);
     g.fillStyle = '#14161B'; g.fillRect(0, 0, size, size);
     g.fillStyle = color;
     var dot = Math.max(1, size / 300), span = size * 0.94, edge = size * 0.03;
@@ -190,7 +196,7 @@
     osc = ctx.createOscillator(); gain = ctx.createGain();
     osc.type = wave; osc.frequency.value = hz;
     gain.gain.setValueAtTime(0, ctx.currentTime); gain.gain.setTargetAtTime(level(), ctx.currentTime, 0.4);
-    osc.connect(gain); gain.connect(ctx.destination); osc.start();
+    osc.connect(gain); gain.connect(out()); osc.start();
     timer = setTimeout(function () { stop('Session complete.'); }, mins * 60000);
     $('play').textContent = 'Stop'; $('status').textContent = 'Playing for ' + mins + ' minutes';
     if (still) { draw(0); }
@@ -286,7 +292,68 @@
     });
     c.setAttribute('aria-label', notes.length + ' notes copied from your singing');
   }
+  // One analyser carries every tone the page makes; the microphone gets its own and is never sent to the speakers.
+  var an, micAn, micStream, micNode, micTimer, singing = false, asking = false;
+  function out() {
+    if (!an) { an = ctx.createAnalyser(); an.fftSize = 4096; an.connect(ctx.destination); }
+    return an;
+  }
+  function scope() {
+    var c = $('scope'), x = c.getContext('2d'), r = window.devicePixelRatio || 1;
+    var w = Math.round(c.clientWidth * r), h = Math.round(c.clientHeight * r);
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    x.fillStyle = '#14161B'; x.fillRect(0, 0, w, h);
+    x.strokeStyle = color; x.lineWidth = 2 * r; x.beginPath();
+    var source = micStream ? micAn : an, drawn = false;
+    if (source) {
+      var d = new Float32Array(source.fftSize); source.getFloatTimeDomainData(d);
+      var span = Math.round(ctx.sampleRate * 0.02), start = 0, peak = 0, i;
+      for (i = 0; i < d.length; i++) { peak = Math.max(peak, Math.abs(d[i])); }
+      // start on a rising zero crossing so a steady tone holds still
+      for (i = 1; i < d.length - span; i++) { if (d[i - 1] < 0 && d[i] >= 0) { start = i; break; } }
+      if (peak > 0.002) {
+        var scale = h * 0.4 / Math.max(peak, 0.03);
+        for (i = 0; i < span; i++) { x[i ? 'lineTo' : 'moveTo'](i / (span - 1) * w, h / 2 - d[start + i] * scale); }
+        drawn = true;
+      }
+    }
+    if (!drawn) { x.moveTo(0, h / 2); x.lineTo(w, h / 2); }
+    x.stroke();
+  }
+  function scopeLoop() { scope(); if (still) { setTimeout(scopeLoop, 500); } else { requestAnimationFrame(scopeLoop); } }
+  function micOff() {
+    if (!micStream) { return; }
+    clearInterval(micTimer); micNode.disconnect();
+    micStream.getTracks().forEach(function (t) { t.stop(); }); micStream = null; singing = false;
+    $('mic').textContent = 'Show my voice live'; $('mic').setAttribute('aria-pressed', 'false');
+    $('scopenote').textContent = 'Live wave. Press Play, or show your voice.';
+  }
+  function listen() {
+    var x = new Float32Array(micAn.fftSize); micAn.getFloatTimeDomainData(x);
+    var k = Math.max(1, Math.round(ctx.sampleRate / 11025)), y = new Float32Array(Math.floor(1024 / k) * 2), e = 0;
+    for (var i = 0; i < y.length; i++) { var m = 0; for (var j = 0; j < k; j++) { m += x[i * k + j]; } y[i] = m / k; e += y[i] * y[i]; }
+    var f = Math.sqrt(e / y.length) > 0.01 ? pitch(y, ctx.sampleRate / k) : 0;
+    singing = f > 0;
+    $('scopenote').textContent = f ? 'Your voice, live · about ' + Math.round(f) + ' Hz' : 'Listening… hum or sing a steady note.';
+    if (f && Math.abs(f - hz) / hz > 0.015) { setHz(f); }
+  }
+  function mic() {
+    if (micStream) { micOff(); return; }
+    if (asking || recorder) { return; }
+    if (!navigator.mediaDevices) { $('scopenote').textContent = 'This browser can’t use the microphone here.'; return; }
+    quiet(); stop(); asking = true;
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false } }).then(function (stream) {
+      asking = false; quiet(); stop();
+      if (recorder) { stream.getTracks().forEach(function (t) { t.stop(); }); return; }
+      micStream = stream; micAn = ctx.createAnalyser(); micAn.fftSize = 4096;
+      micNode = ctx.createMediaStreamSource(stream); micNode.connect(micAn);
+      micTimer = setInterval(listen, 100);
+      $('mic').textContent = 'Stop showing my voice'; $('mic').setAttribute('aria-pressed', 'true');
+    }).catch(function () { asking = false; $('scopenote').textContent = 'No microphone access. Allow it in your browser and try again.'; });
+  }
   function quiet() {
+    micOff();
     var was = cues.length;
     cues.forEach(clearTimeout); cues = [];
     voices.forEach(function (o) { try { o.stop(); } catch (e) {} }); voices = [];
@@ -304,7 +371,7 @@
       o.type = wave; o.frequency.value = f;
       v.gain.setValueAtTime(0, a); v.gain.linearRampToValueAtTime(level(), a + 0.02);
       v.gain.setValueAtTime(level(), z - 0.03); v.gain.linearRampToValueAtTime(0, z);
-      o.connect(v); v.connect(ctx.destination); o.start(a); o.stop(z); voices.push(o);
+      o.connect(v); v.connect(out()); o.start(a); o.stop(z); voices.push(o);
       cues.push(setTimeout(function () { setHz(f); }, (a - ctx.currentTime) * 1000));
       end = z;
     });
@@ -340,6 +407,8 @@
     }).catch(function () { $('rec').disabled = false; $('rstatus').textContent = 'No microphone access. Allow it in your browser and try again.'; });
   }
   $('rec').onclick = record;
+  $('mic').onclick = mic;
+  scopeLoop();
   $('echo').onclick = echo;
   $('voice').onclick = function () {
     if (audio) { quiet(); return; }
