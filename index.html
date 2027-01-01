@@ -10,7 +10,8 @@
   body { margin: 0; }
   dialog, textarea { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; }
   button { font-family: inherit; }
-  .photo { display:block; width:100%; height:clamp(240px,38vw,460px); object-fit:cover; border-radius:10px; margin:0 0 30px; }
+  html, body { overflow-x:clip; }
+  .photo { display:block; width:100vw; max-width:none; height:clamp(320px,50vw,82vh); object-fit:cover; margin:0 0 30px calc(50% - 50vw); }
   html { scroll-behavior:smooth; }
   a[href^="#"]:not([style*="background"]) { color:inherit; } a[href^="#"] { text-decoration:none; }
   .tool { display:flex; flex-direction:column; align-items:flex-start; text-align:left; gap:6px; background:#FFFFFF; border:1px solid #ECEAE5; border-radius:10px; padding:22px; cursor:pointer; color:#101216; }
@@ -57,7 +58,7 @@
   </div>
 
   <div style="padding:0 40px 60px;">
-    <img class="photo" src="https://images.pexels.com/photos/5194003/pexels-photo-5194003.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/5194003/pexels-photo-5194003.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/5194003/pexels-photo-5194003.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/5194003/pexels-photo-5194003.jpeg?auto=compress&cs=tinysrgb&w=2400 2400w" sizes="(max-width: 1240px) 100vw, 1160px" style="object-position:50% 80%;margin:0 auto;max-width:1160px;" alt="A person looking up at the Milky Way">
+    <img class="photo" src="https://images.pexels.com/photos/5194003/pexels-photo-5194003.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/5194003/pexels-photo-5194003.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/5194003/pexels-photo-5194003.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/5194003/pexels-photo-5194003.jpeg?auto=compress&cs=tinysrgb&w=2400 2400w" sizes="100vw" style="object-position:50% 80%;" alt="A person looking up at the Milky Way">
   </div>
 
   <div id="start" style="width:100%; box-sizing:border-box; background:#F6F4EF; padding:60px 40px;">
@@ -169,7 +170,7 @@
 
   <div style="width:100%; box-sizing:border-box; background:#FBF1EC; padding:60px 40px;">
     <div style="max-width:1160px; margin:0 auto;">
-      <img class="photo" src="https://images.pexels.com/photos/28153017/pexels-photo-28153017/free-photo-of-a-person-s-bare-feet-on-the-ground-in-the-woods.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/28153017/pexels-photo-28153017/free-photo-of-a-person-s-bare-feet-on-the-ground-in-the-woods.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/28153017/pexels-photo-28153017/free-photo-of-a-person-s-bare-feet-on-the-ground-in-the-woods.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/28153017/pexels-photo-28153017/free-photo-of-a-person-s-bare-feet-on-the-ground-in-the-woods.jpeg?auto=compress&cs=tinysrgb&w=2400 2400w" sizes="(max-width: 1240px) 100vw, 1160px" style="object-position:50% 45%;" alt="A bare foot on the forest floor" loading="lazy">
+      <img class="photo" src="https://images.pexels.com/photos/28153017/pexels-photo-28153017/free-photo-of-a-person-s-bare-feet-on-the-ground-in-the-woods.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/28153017/pexels-photo-28153017/free-photo-of-a-person-s-bare-feet-on-the-ground-in-the-woods.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/28153017/pexels-photo-28153017/free-photo-of-a-person-s-bare-feet-on-the-ground-in-the-woods.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/28153017/pexels-photo-28153017/free-photo-of-a-person-s-bare-feet-on-the-ground-in-the-woods.jpeg?auto=compress&cs=tinysrgb&w=2400 2400w" sizes="100vw" style="object-position:50% 45%;" alt="A bare foot on the forest floor" loading="lazy">
       <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px; margin-bottom:30px;">
         <div>
           <div style="display:flex; align-items:center; gap:14px; margin-bottom:10px;">
@@ -205,7 +206,7 @@
 
   <div style="width:100%; box-sizing:border-box; background:#FBF4E9; padding:60px 40px;">
     <div style="max-width:1160px; margin:0 auto;">
-      <img class="photo" src="https://images.pexels.com/photos/34461165/pexels-photo-34461165/free-photo-of-close-up-of-hands-shaping-clay-on-pottery-wheel.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/34461165/pexels-photo-34461165/free-photo-of-close-up-of-hands-shaping-clay-on-pottery-wheel.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/34461165/pexels-photo-34461165/free-photo-of-close-up-of-hands-shaping-clay-on-pottery-wheel.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/34461165/pexels-photo-34461165/free-photo-of-close-up-of-hands-shaping-clay-on-pottery-wheel.jpeg?auto=compress&cs=tinysrgb&w=2400 2400w" sizes="(max-width: 1240px) 100vw, 1160px" style="object-position:50% 40%;" alt="Hands shaping clay on a pottery wheel" loading="lazy">
+      <img class="photo" src="https://images.pexels.com/photos/34461165/pexels-photo-34461165/free-photo-of-close-up-of-hands-shaping-clay-on-pottery-wheel.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/34461165/pexels-photo-34461165/free-photo-of-close-up-of-hands-shaping-clay-on-pottery-wheel.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/34461165/pexels-photo-34461165/free-photo-of-close-up-of-hands-shaping-clay-on-pottery-wheel.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/34461165/pexels-photo-34461165/free-photo-of-close-up-of-hands-shaping-clay-on-pottery-wheel.jpeg?auto=compress&cs=tinysrgb&w=2400 2400w" sizes="100vw" style="object-position:50% 40%;" alt="Hands shaping clay on a pottery wheel" loading="lazy">
       <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px; margin-bottom:30px;">
         <div>
           <div style="display:flex; align-items:center; gap:14px; margin-bottom:10px;">
@@ -241,7 +242,7 @@
 
   <div style="width:100%; box-sizing:border-box; background:#FAF6E7; padding:60px 40px;">
     <div style="max-width:1160px; margin:0 auto;">
-      <img class="photo" src="https://images.pexels.com/photos/38852261/pexels-photo-38852261/free-photo-of-runner-on-scenic-hillside-at-sunrise.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/38852261/pexels-photo-38852261/free-photo-of-runner-on-scenic-hillside-at-sunrise.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/38852261/pexels-photo-38852261/free-photo-of-runner-on-scenic-hillside-at-sunrise.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/38852261/pexels-photo-38852261/free-photo-of-runner-on-scenic-hillside-at-sunrise.jpeg?auto=compress&cs=tinysrgb&w=2400 2400w" sizes="(max-width: 1240px) 100vw, 1160px" style="object-position:50% 60%;" alt="A runner crossing hills at sunrise" loading="lazy">
+      <img class="photo" src="https://images.pexels.com/photos/38852261/pexels-photo-38852261/free-photo-of-runner-on-scenic-hillside-at-sunrise.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/38852261/pexels-photo-38852261/free-photo-of-runner-on-scenic-hillside-at-sunrise.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/38852261/pexels-photo-38852261/free-photo-of-runner-on-scenic-hillside-at-sunrise.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/38852261/pexels-photo-38852261/free-photo-of-runner-on-scenic-hillside-at-sunrise.jpeg?auto=compress&cs=tinysrgb&w=2400 2400w" sizes="100vw" style="object-position:50% 60%;" alt="A runner crossing hills at sunrise" loading="lazy">
       <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px; margin-bottom:30px;">
         <div>
           <div style="display:flex; align-items:center; gap:14px; margin-bottom:10px;">
@@ -277,7 +278,7 @@
 
   <div style="width:100%; box-sizing:border-box; background:#F0F5EF; padding:60px 40px;">
     <div style="max-width:1160px; margin:0 auto;">
-      <img class="photo" src="https://images.pexels.com/photos/12932171/pexels-photo-12932171.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/12932171/pexels-photo-12932171.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/12932171/pexels-photo-12932171.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/12932171/pexels-photo-12932171.jpeg?auto=compress&cs=tinysrgb&w=2400 2400w" sizes="(max-width: 1240px) 100vw, 1160px" style="object-position:50% 25%;" alt="Friends raising a toast at an outdoor dinner" loading="lazy">
+      <img class="photo" src="https://images.pexels.com/photos/12932171/pexels-photo-12932171.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/12932171/pexels-photo-12932171.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/12932171/pexels-photo-12932171.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/12932171/pexels-photo-12932171.jpeg?auto=compress&cs=tinysrgb&w=2400 2400w" sizes="100vw" style="object-position:50% 25%;" alt="Friends raising a toast at an outdoor dinner" loading="lazy">
       <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px; margin-bottom:30px;">
         <div>
           <div style="display:flex; align-items:center; gap:14px; margin-bottom:10px;">
@@ -313,7 +314,7 @@
 
   <div style="width:100%; box-sizing:border-box; background:#EDF3F9; padding:60px 40px;">
     <div style="max-width:1160px; margin:0 auto;">
-      <img class="photo" src="https://images.pexels.com/photos/7586648/pexels-photo-7586648.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/7586648/pexels-photo-7586648.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/7586648/pexels-photo-7586648.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/7586648/pexels-photo-7586648.jpeg?auto=compress&cs=tinysrgb&w=2400 2400w" sizes="(max-width: 1240px) 100vw, 1160px" style="object-position:50% 25%;" alt="A woman singing into a studio microphone" loading="lazy">
+      <img class="photo" src="https://images.pexels.com/photos/7586648/pexels-photo-7586648.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/7586648/pexels-photo-7586648.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/7586648/pexels-photo-7586648.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/7586648/pexels-photo-7586648.jpeg?auto=compress&cs=tinysrgb&w=2400 2400w" sizes="100vw" style="object-position:50% 25%;" alt="A woman singing into a studio microphone" loading="lazy">
       <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px; margin-bottom:10px;">
         <div>
           <div style="display:flex; align-items:center; gap:14px; margin-bottom:10px;">
@@ -349,7 +350,7 @@
 
   <div style="width:100%; box-sizing:border-box; background:#F1EFF7; padding:60px 40px;">
     <div style="max-width:1160px; margin:0 auto;">
-      <img class="photo" src="https://images.pexels.com/photos/20367722/pexels-photo-20367722/free-photo-of-back-view-of-woman-sitting-on-a-rock-by-a-body-of-water-and-meditating.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/20367722/pexels-photo-20367722/free-photo-of-back-view-of-woman-sitting-on-a-rock-by-a-body-of-water-and-meditating.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/20367722/pexels-photo-20367722/free-photo-of-back-view-of-woman-sitting-on-a-rock-by-a-body-of-water-and-meditating.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/20367722/pexels-photo-20367722/free-photo-of-back-view-of-woman-sitting-on-a-rock-by-a-body-of-water-and-meditating.jpeg?auto=compress&cs=tinysrgb&w=2400 2400w" sizes="(max-width: 1240px) 100vw, 1160px" style="object-position:50% 25%;" alt="A woman meditating beside a blue lake" loading="lazy">
+      <img class="photo" src="https://images.pexels.com/photos/20367722/pexels-photo-20367722/free-photo-of-back-view-of-woman-sitting-on-a-rock-by-a-body-of-water-and-meditating.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/20367722/pexels-photo-20367722/free-photo-of-back-view-of-woman-sitting-on-a-rock-by-a-body-of-water-and-meditating.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/20367722/pexels-photo-20367722/free-photo-of-back-view-of-woman-sitting-on-a-rock-by-a-body-of-water-and-meditating.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/20367722/pexels-photo-20367722/free-photo-of-back-view-of-woman-sitting-on-a-rock-by-a-body-of-water-and-meditating.jpeg?auto=compress&cs=tinysrgb&w=2400 2400w" sizes="100vw" style="object-position:50% 25%;" alt="A woman meditating beside a blue lake" loading="lazy">
       <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px; margin-bottom:30px;">
         <div>
           <div style="display:flex; align-items:center; gap:14px; margin-bottom:10px;">
@@ -385,7 +386,7 @@
 
   <div style="width:100%; box-sizing:border-box; background:#F4F1FA; padding:60px 40px;">
     <div style="max-width:1160px; margin:0 auto;">
-      <img class="photo" src="https://images.pexels.com/photos/2162455/pexels-photo-2162455.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/2162455/pexels-photo-2162455.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/2162455/pexels-photo-2162455.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/2162455/pexels-photo-2162455.jpeg?auto=compress&cs=tinysrgb&w=2400 2400w" sizes="(max-width: 1240px) 100vw, 1160px" style="object-position:50% 65%;" alt="A lone person standing under a starry sky" loading="lazy">
+      <img class="photo" src="https://images.pexels.com/photos/2162455/pexels-photo-2162455.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/2162455/pexels-photo-2162455.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/2162455/pexels-photo-2162455.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/2162455/pexels-photo-2162455.jpeg?auto=compress&cs=tinysrgb&w=2400 2400w" sizes="100vw" style="object-position:50% 65%;" alt="A lone person standing under a starry sky" loading="lazy">
       <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px; margin-bottom:30px;">
         <div>
           <div style="display:flex; align-items:center; gap:14px; margin-bottom:10px;">

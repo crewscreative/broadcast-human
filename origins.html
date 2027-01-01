@@ -21,7 +21,8 @@
   h2 { font-size:28px; margin:0 0 30px; }
   h3 { font-size:17px; margin:0 0 8px; }
   p { color:#4A4C50; margin:0 0 30px; max-width:760px; }
-  .photo { display:block; width:100%; height:clamp(220px,34vw,380px); object-fit:cover; border-radius:10px; margin:0 0 30px; }
+  html, body { overflow-x:clip; }
+  .photo { display:block; width:100vw; max-width:none; height:clamp(320px,50vw,82vh); object-fit:cover; margin:0 0 30px calc(50% - 50vw); }
   .scroll { overflow-x:auto; margin:0 0 30px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
   .card { background:#fff; border:1px solid #E4E1DA; border-radius:10px; padding:22px; }
