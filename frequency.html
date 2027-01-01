@@ -89,7 +89,23 @@
       <button id="mic" type="button" class="pill" aria-pressed="false">Show my voice live</button>
       <p style="font-size:13px; margin:8px 0 0;">Hum or sing and the wave and picture follow you. Sound stays on your device.</p>
     </div>
-    <div class="row" id="presets" style="margin-top:30px;"></div>
+    <label for="dial">Frequency (20 to 2000 Hz)</label>
+    <input type="range" id="dial" min="20" max="2000" step="1">
+    <input type="number" id="num" min="20" max="2000" step="1" aria-label="Frequency in hertz">
+    <label for="vol">Volume</label>
+    <input type="range" id="vol" min="0" max="100" value="25">
+    <label>Wave</label>
+    <div class="row" id="waves">
+      <button type="button" class="pill" data-w="sine" aria-pressed="true">Soft (sine)</button>
+      <button type="button" class="pill" data-w="square" aria-pressed="false">Buzzy (square)</button>
+    </div>
+    <label>Session length</label>
+    <div class="row" id="mins">
+      <button type="button" class="pill" data-m="2" aria-pressed="true">2 min</button>
+      <button type="button" class="pill" data-m="5" aria-pressed="false">5 min</button>
+      <button type="button" class="pill" data-m="10" aria-pressed="false">10 min</button>
+    </div>
+    <div class="row" id="presets" style="margin-top:60px;"></div>
     <article id="about">
       <h2 id="gt"></h2>
       <p id="gmeta" class="meta"></p>
@@ -108,22 +124,6 @@
       <p><a href="symbols.html">Explore more symbols in the Symbol Library</a></p>
       <p class="note">Where this comes from: the seven centers grow out of Indian yogic and tantric traditions, and these tone numbers are a modern “solfeggio” set popularised from the 1970s. Pairing the two is also modern. There is no good scientific evidence that a particular frequency heals the body. Use it as a focus for attention and rest, not as treatment.</p>
     </article>
-    <label for="dial">Frequency (20 to 2000 Hz)</label>
-    <input type="range" id="dial" min="20" max="2000" step="1">
-    <input type="number" id="num" min="20" max="2000" step="1" aria-label="Frequency in hertz">
-    <label for="vol">Volume</label>
-    <input type="range" id="vol" min="0" max="100" value="25">
-    <label>Wave</label>
-    <div class="row" id="waves">
-      <button type="button" class="pill" data-w="sine" aria-pressed="true">Soft (sine)</button>
-      <button type="button" class="pill" data-w="square" aria-pressed="false">Buzzy (square)</button>
-    </div>
-    <label>Session length</label>
-    <div class="row" id="mins">
-      <button type="button" class="pill" data-m="2" aria-pressed="true">2 min</button>
-      <button type="button" class="pill" data-m="5" aria-pressed="false">5 min</button>
-      <button type="button" class="pill" data-m="10" aria-pressed="false">10 min</button>
-    </div>
     <h2 style="margin-top:60px;">Sing it back</h2>
     <p>Hum or sing one line, up to 15 seconds. The page copies your melody and rhythm in tones. Your recording stays on this device and disappears when you leave.</p>
     <div class="row">
