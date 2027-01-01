@@ -7,7 +7,7 @@
 <meta name="description" content="Answer three questions, get a color and a tone, and sit with it for a few minutes.">
 <style>
   * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; color:#16232E; line-height:1.5; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; color:#141A26; line-height:1.5; }
   button, input { font:inherit; }
   header { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:20px 40px; border-bottom:1px solid #E3E8E7; }
   header a { color:inherit; text-decoration:none; font-size:14px; }
@@ -18,8 +18,8 @@
   h2 { font-size:24px; margin:0 0 30px; }
   p { color:#3C4A53; margin:0 0 30px; }
   .row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
-  .pill { background:#fff; color:#16232E; border:1px solid #D3DAD9; border-radius:100px; padding:10px 20px; cursor:pointer; }
-  .pill[aria-pressed="true"] { background:#16232E; color:#fff; border-color:#16232E; }
+  .pill { background:#fff; color:#141A26; border:1px solid #D3DAD9; border-radius:100px; padding:10px 20px; cursor:pointer; }
+  .pill[aria-pressed="true"] { background:#141A26; color:#fff; border-color:#141A26; }
   #stage { border-radius:12px; padding:24px 24px 60px; text-align:center; border:1px solid #E3E8E7; transition:background .6s; }
   #vizwrap { position:relative; margin:0 auto 30px; }
   #viz { display:block; width:100%; aspect-ratio:1; border-radius:10px; background:#000; }
@@ -30,22 +30,22 @@
   #vizwrap:fullscreen #viz, #vizwrap.big #viz { width:min(100vw,100vh); border-radius:0; }
   #scope { display:block; width:100%; max-width:560px; height:130px; margin:0 auto; background:#14161B; border-radius:10px; }
   #hz { font-size:48px; font-weight:800; font-variant-numeric:tabular-nums; }
-  #play { background:#16232E; color:#fff; border:none; border-radius:4px; padding:14px 40px; font-weight:700; cursor:pointer; }
+  #play { background:#141A26; color:#fff; border:none; border-radius:4px; padding:14px 40px; font-weight:700; cursor:pointer; }
   label { display:block; font-size:14px; font-weight:700; margin:30px 0 8px; }
   input[type=range] { width:100%; }
   input[type=number] { width:110px; padding:8px; border:1px solid #D3DAD9; border-radius:6px; }
-  #stage { color:#16232E; }
+  #stage { color:#141A26; }
   #about { padding-top:60px; }
   #about h3 { font-size:18px; margin:60px 0 30px; }
-  #about a { color:#1F3A4D; }
+  #about a { color:#1B2A44; }
   .meta { font-size:14px; }
   .aff { font-size:22px; font-weight:700; }
   #gsteps { padding-left:20px; margin:0 0 30px; } #gsteps li { margin-bottom:8px; }
-  #pacer { text-align:center; background:#F3F5F4; color:#16232E; border-radius:12px; padding:30px; margin-bottom:30px; }
-  #pacer p { color:#16232E !important; margin:30px 0; }
+  #pacer { text-align:center; background:#F2F3F4; color:#141A26; border-radius:12px; padding:30px; margin-bottom:30px; }
+  #pacer p { color:#141A26 !important; margin:30px 0; }
   #orb { width:110px; height:110px; margin:0 auto; border-radius:50%; transform:scale(.6); transition:transform 4s ease-in-out; }
   #journal { box-sizing:border-box; width:100%; font:inherit; padding:12px; border:1px solid #D3DAD9; border-radius:8px; margin-bottom:8px; }
-  .note { font-size:14px; background:#F3F5F4; border-radius:10px; padding:20px; margin:60px 0 0; }
+  .note { font-size:14px; background:#F2F3F4; border-radius:10px; padding:20px; margin:60px 0 0; }
   #lights { background:none; color:inherit; border:1px solid #D3DAD9; border-radius:100px; padding:6px 16px; font-size:14px; cursor:pointer; }
   body.dark { background:#0B0C0F !important; color:#E3E8E7 !important; color-scheme:dark; }
   body.dark header { border-color:#23252B; }
@@ -53,15 +53,15 @@
   body.dark p, body.dark #stage p, body.dark #pacer p, body.dark .note { color:#B9B8B3 !important; }
   body.dark #stage { background:#111317 !important; border-color:#23252B; color:#E3E8E7; }
   body.dark .pill, body.dark input[type=number], body.dark textarea { background:#15171C !important; color:#E3E8E7; border-color:#3A3D45; }
-  body.dark .pill[aria-pressed="true"], body.dark #play { background:#E3E8E7 !important; color:#16232E; border-color:#E3E8E7; }
+  body.dark .pill[aria-pressed="true"], body.dark #play { background:#E3E8E7 !important; color:#141A26; border-color:#E3E8E7; }
   body.dark #pacer, body.dark .note { background:#15171C; }
   body.dark #roll { background:#15171C !important; }
   body.dark #about a, body.dark main a { color:#8DB8EE !important; }
   body.dark #viz, body.dark #scope { background:#000; }
   #glance { margin-top:30px; } #glance summary { cursor:pointer; font-weight:700; }
-  #tones button, .card { display:block; width:100%; box-sizing:border-box; text-align:left; background:#F3F5F4; color:#16232E; border:none; border-radius:10px; padding:16px 20px; margin-top:12px; }
+  #tones button, .card { display:block; width:100%; box-sizing:border-box; text-align:left; background:#F2F3F4; color:#141A26; border:none; border-radius:10px; padding:16px 20px; margin-top:12px; }
   #tones button { cursor:pointer; }
-  .card { padding:30px; margin:0 0 12px; } .card p { color:#16232E; margin:0 0 16px; } .card p:last-child { margin:0; }
+  .card { padding:30px; margin:0 0 12px; } .card p { color:#141A26; margin:0 0 16px; } .card p:last-child { margin:0; }
   body.dark #tones button, body.dark .card { background:#15171C; color:#E3E8E7; }
   body.dark .card p { color:#B9B8B3 !important; }
 </style>
@@ -82,8 +82,8 @@
   <section>
     <h2 id="match">Or pick your own</h2>
     <p id="why">Choose a color below, or turn the dial to any tone.</p>
-    <p style="margin-top:-14px;"><a href="#about" style="color:#1F3A4D;">Read about this tone and try the guided practice</a></p>
-    <p style="font-size:14px;">Bright moving visuals and sound ahead. Start with the volume low, and read the <a href="#safety" style="color:#1F3A4D;">safety note</a>.</p>
+    <p style="margin-top:-14px;"><a href="#about" style="color:#1B2A44;">Read about this tone and try the guided practice</a></p>
+    <p style="font-size:14px;">Bright moving visuals and sound ahead. Start with the volume low, and read the <a href="#safety" style="color:#1B2A44;">safety note</a>.</p>
     <div id="stage">
       <div id="vizwrap"><canvas id="viz" aria-hidden="true"></canvas><div id="vizbar"><button id="vplay" type="button">Play</button><button id="full" type="button">Full screen</button></div></div>
       <div class="row" id="looks" style="justify-content:center; margin-bottom:30px;"><button type="button" class="pill" data-l="light" aria-pressed="true">Light show</button><button type="button" class="pill" data-l="geo" aria-pressed="false">Geometry</button></div>
@@ -153,7 +153,7 @@
       <button type="button" class="pill" id="voice" disabled>Play my voice</button>
     </div>
     <p id="rstatus" aria-live="polite" style="margin:16px 0;">Your browser will ask to use the microphone.</p>
-    <canvas id="roll" height="140" style="display:block; width:100%; height:140px; background:#F3F5F4; border-radius:10px;" role="img" aria-label="No melody yet"></canvas>
+    <canvas id="roll" height="140" style="display:block; width:100%; height:140px; background:#F2F3F4; border-radius:10px;" role="img" aria-label="No melody yet"></canvas>
     <div class="note"><strong>For reflection and relaxation only.</strong> This is not a medical device and it does not treat, diagnose or cure anything. There is no reliable evidence that Rife machines work as a treatment. The tones here are popular “solfeggio” numbers paired with chakra colors by tradition, not science. Please don’t delay or replace medical care. Keep the volume low, especially on headphones, and don’t use this while driving.</div>
   </section>
   <section id="safety">
@@ -172,7 +172,7 @@
     { k:'Sacral', hz:417, c:'#E67E22', feel:'Playful and creative', act:'Doodle or move however you like.' },
     { k:'Solar Plexus', hz:528, c:'#E1B000', feel:'Bold and capable', act:'Name one thing you will finish today.' },
     { k:'Heart', hz:639, c:'#3F8F5B', feel:'Open and connected', act:'Think of someone you could call.' },
-    { k:'Throat', hz:741, c:'#1F3A4D', feel:'Honest and heard', act:'Say one true sentence out loud.' },
+    { k:'Throat', hz:741, c:'#1B2A44', feel:'Honest and heard', act:'Say one true sentence out loud.' },
     { k:'Third Eye', hz:852, c:'#4B3F9E', feel:'Clear and focused', act:'Close your eyes and notice what comes up.' },
     { k:'Crown', hz:963, c:'#8E5BB5', feel:'Wide open and in awe', act:'Look at the sky.' }
   ];
@@ -507,7 +507,7 @@
     if (!notes.length) { c.setAttribute('aria-label', 'No melody yet'); return; }
     var all = notes.map(function (n) { return n.midi; }), lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
     var t0 = notes[0].start, t1 = notes[notes.length - 1].start + notes[notes.length - 1].len;
-    r.fillStyle = '#1F3A4D';
+    r.fillStyle = '#1B2A44';
     notes.forEach(function (n) {
       r.fillRect(8 + (n.start - t0) / (t1 - t0) * (c.width - 16), 120 - (n.midi - lo) / Math.max(1, hi - lo) * 104, Math.max(3, n.len / (t1 - t0) * (c.width - 16) - 2), 10);
     });

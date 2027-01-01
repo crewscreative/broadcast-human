@@ -8,14 +8,14 @@
 <style>
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; color:#16232E; line-height:1.55; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; color:#141A26; line-height:1.55; }
   header, nav { display:flex; flex-wrap:wrap; gap:20px; padding:20px 40px; border-bottom:1px solid #E3E8E7; font-size:14px; }
   header { justify-content:space-between; }
-  a { color:#1F3A4D; }
+  a { color:#1B2A44; }
   header a, nav a { color:inherit; text-decoration:none; }
   .brand { font-weight:700; letter-spacing:2px; text-transform:uppercase; }
   section { padding:60px 24px; }
-  section:nth-of-type(even) { background:#F3F5F4; }
+  section:nth-of-type(even) { background:#F2F3F4; }
   .in { max-width:1040px; margin:0 auto; }
   h1 { font-size:clamp(32px,6vw,52px); margin:0 0 30px; letter-spacing:-1px; line-height:1.1; }
   h2 { font-size:28px; margin:0 0 30px; }
@@ -30,11 +30,11 @@
   table { border-collapse:collapse; width:100%; min-width:720px; background:#fff; font-size:14px; }
   th, td { border:1px solid #DEE4E3; padding:10px; text-align:center; }
   th:first-child, td:first-child { text-align:left; font-weight:700; }
-  .C { background:#1F3A4D; color:#fff; } .P { background:#CFE0F3; } .H { background:#F1E9CF; } .N { background:#F3D9D4; } .O { color:#5A6870; }
-  .yes { background:#1F3A4D; color:#fff; }
+  .C { background:#1B2A44; color:#fff; } .P { background:#CFE0F3; } .H { background:#F1E9CF; } .N { background:#F3D9D4; } .O { color:#5A6870; }
+  .yes { background:#1B2A44; color:#fff; }
   .key span { display:inline-block; padding:4px 12px; border-radius:100px; margin:0 6px 8px 0; font-size:13px; border:1px solid #DEE4E3; }
-  #detail { min-height:52px; font-weight:600; color:#16232E; }
-  g[data-i] { cursor:pointer; } g[data-i]:focus-visible rect:first-child { stroke:#16232E; stroke-width:2; }
+  #detail { min-height:52px; font-weight:600; color:#141A26; }
+  g[data-i] { cursor:pointer; } g[data-i]:focus-visible rect:first-child { stroke:#141A26; stroke-width:2; }
 </style>
 </head>
 <body>
@@ -128,11 +128,11 @@
     ['Egyptian',-3100,450,0,'#9C6416','Several creation accounts side by side, from different cult centres.'],
     ['Vedic and Hindu',-1500,2026,0,'#A8431F','The Vedas were carried by voice long before writing. Later texts tell of vast repeating ages.'],
     ['Zoroastrian',-1200,2026,0,'#B4462B','Dates for Zarathustra are disputed, from about 1500 to 600 BCE.'],
-    ['Israelite and Jewish',-1200,2026,0,'#1F3A4D','Genesis, the prophets, and later rabbinic tradition.'],
+    ['Israelite and Jewish',-1200,2026,0,'#1B2A44','Genesis, the prophets, and later rabbinic tradition.'],
     ['Greek',-800,400,0,'#5A4A95','Homer and Hesiod wrote from about 700 BCE; some god names are centuries older.'],
     ['Chinese (Nüwa)',-400,2026,0,'#7A5FA8','Nüwa appears in texts of the late first millennium BCE; the clay story is recorded later.'],
     ['Enoch writings',-300,100,0,'#3F6B4C','1 Enoch grew over about three centuries. 2 Enoch’s date is disputed.'],
-    ['Christianity',30,2026,0,'#1F3A4D','Began as a Jewish movement around Jesus.'],
+    ['Christianity',30,2026,0,'#1B2A44','Began as a Jewish movement around Jesus.'],
     ['Mandaeism',100,2026,0,'#466E9C','A small living faith that honors John the Baptist. Its origins are debated.'],
     ['Islam',610,2026,0,'#3F8F5B','The Quran names many earlier prophets and holds Muhammad to be the last.'],
     ['Maya',-1000,2026,0,'#4F7A5D','Early images go back many centuries BCE. The Popol Vuh was written down in the 1550s. Maya communities live on today.'],
@@ -170,9 +170,9 @@
     M.map(function (r) { return '<tr><td>' + r[0] + '</td>' + r.slice(1).map(function (k) { return '<td class="' + k + '">' + label[k] + '</td>'; }).join('') + '</tr>'; }).join('');
 
 
-  var F = [['Samaritan',4,'#8A6F12',250],['Mandaean',5,'#8E5BB5',380],['Judaism',1,'#1F3A4D',510],['Christianity',2,'#C0392B',640],['Islam',3,'#3F8F5B',770]];
+  var F = [['Samaritan',4,'#8A6F12',250],['Mandaean',5,'#8E5BB5',380],['Judaism',1,'#1B2A44',510],['Christianity',2,'#C0392B',640],['Islam',3,'#3F8F5B',770]];
   var Y = function (i) { return 110 + i * 60; }, out = '';
-  M.forEach(function (r, i) { out += '<line x1="0" x2="880" y1="' + Y(i) + '" y2="' + Y(i) + '" stroke="#E3E8E7"/><text x="0" y="' + (Y(i) - 8) + '" font-size="15" font-weight="700" fill="#16232E">' + r[0] + '</text>'; });
+  M.forEach(function (r, i) { out += '<line x1="0" x2="880" y1="' + Y(i) + '" y2="' + Y(i) + '" stroke="#E3E8E7"/><text x="0" y="' + (Y(i) - 8) + '" font-size="15" font-weight="700" fill="#141A26">' + r[0] + '</text>'; });
   F.forEach(function (f) {
     var last = 0; M.forEach(function (r, i) { if ('CPH'.indexOf(r[f[1]]) > -1) last = i; });
     out += '<path d="M510 45 C510 80 ' + f[3] + ' 70 ' + f[3] + ' ' + Y(0) + ' L' + f[3] + ' ' + Y(last) + '" fill="none" stroke="' + f[2] + '" stroke-width="5" stroke-linecap="round"/>';
@@ -184,7 +184,7 @@
     });
     out += '<text x="' + f[3] + '" y="' + (Y(9) + 45) + '" font-size="15" font-weight="700" text-anchor="middle" fill="' + f[2] + '">' + f[0] + '</text>';
   });
-  $('lines').innerHTML = '<circle cx="510" cy="45" r="9" fill="#16232E"/><text x="510" y="24" font-size="13" text-anchor="middle" fill="#4F5D66">Shared beginnings</text>' + out;
+  $('lines').innerHTML = '<circle cx="510" cy="45" r="9" fill="#141A26"/><text x="510" y="24" font-size="13" text-anchor="middle" fill="#4F5D66">Shared beginnings</text>' + out;
 
   var cards = function (id, list) { $(id).innerHTML = list.map(function (c) { return '<div class="card"><h3>' + c[0] + '</h3><p>' + c[1] + '</p></div>'; }).join(''); };
   cards('pantheons', [
