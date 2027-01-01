@@ -106,6 +106,15 @@
       <button type="button" class="pill" data-m="10" aria-pressed="false">10 min</button>
     </div>
     <div class="row" id="presets" style="margin-top:60px;"></div>
+    <div id="rife" style="padding-top:60px;">
+      <h2>Rife tones</h2>
+      <p>Three numbers often repeated in Rife circles. Tap one to hear it and watch it move.</p>
+      <div class="row" id="rifes" style="margin-bottom:30px;"><button type="button" class="pill" data-hz="727">727 Hz</button><button type="button" class="pill" data-hz="787">787 Hz</button><button type="button" class="pill" data-hz="880">880 Hz</button></div>
+      <h3>The story behind them</h3>
+      <p>Royal Raymond Rife was an American inventor who, in the 1920s and 30s, claimed that microbes, including ones he linked to cancer, could be destroyed by matching their frequency. Other researchers could not reproduce his results, and medical bodies rejected the claims. Interest came back in the 1980s, and some sellers of Rife devices have since been convicted of health fraud.</p>
+      <p>Rife devices send electrical or radio-like signals, so the audible tones here are not what those machines do.</p>
+      <p class="note" style="margin-top:0;">For education only. These tones do not diagnose, treat or cure any illness. There is no reliable evidence that Rife machines treat disease. Please don’t delay or replace medical care. <a href="https://www.cancerresearchuk.org/about-cancer/treatment/complementary-alternative-therapies/individual-therapies/rife-machine-and-cancer" target="_blank" rel="noopener">Read Cancer Research UK on Rife machines</a>.</p>
+    </div>
     <article id="about">
       <h2 id="gt"></h2>
       <p id="gmeta" class="meta"></p>
@@ -548,6 +557,14 @@
   }
   $('rec').onclick = record;
   $('mic').onclick = mic;
+  [].forEach.call($('rifes').children, function (b) {
+    b.onclick = function () {
+      var f = +b.getAttribute('data-hz');
+      $('match').textContent = 'Rife tone, ' + f + ' Hz'; $('why').textContent = 'A historical curiosity, not a treatment.';
+      setHz(f); if (!osc) { play(); }
+      $('stage').scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+    };
+  });
   choose('looks', function (b) { look = b.getAttribute('data-l'); if (still) { draw(0); } });
   $('practice').onclick = practice;
   $('journal').oninput = function () { try { localStorage.setItem('bh-journal-' + shown, this.value); } catch (e) {} };
