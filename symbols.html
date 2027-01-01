@@ -6,41 +6,41 @@
 <title>Symbol Library — Broadcast Human</title>
 <style>
   * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; color:#101216; line-height:1.55; }
-  header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:20px; padding:20px 40px; border-bottom:1px solid #ECEAE5; font-size:14px; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; color:#16232E; line-height:1.55; }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:20px; padding:20px 40px; border-bottom:1px solid #E3E8E7; font-size:14px; }
   header a { color:inherit; text-decoration:none; } .brand { font-weight:700; letter-spacing:2px; text-transform:uppercase; }
   main { max-width:1040px; margin:0 auto; padding:60px 24px; }
   h1 { font-size:clamp(32px,6vw,52px); letter-spacing:-1px; line-height:1.1; margin:0 0 30px; }
-  p { color:#4A4C50; margin:0 0 30px; max-width:700px; }
-  input { width:100%; font:inherit; font-size:17px; padding:14px 18px; border:1px solid #D9D7D2; border-radius:100px; margin:0 0 16px; }
+  p { color:#3C4A53; margin:0 0 30px; max-width:700px; }
+  input { width:100%; font:inherit; font-size:17px; padding:14px 18px; border:1px solid #D3DAD9; border-radius:100px; margin:0 0 16px; }
   .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 30px; }
-  button { font:inherit; cursor:pointer; color:inherit; background:#fff; border:1px solid #E4E1DA; }
+  button { font:inherit; cursor:pointer; color:inherit; background:#fff; border:1px solid #DEE4E3; }
   .chips button { border-radius:100px; padding:6px 14px; font-size:14px; }
-  .chips button[aria-pressed="true"] { background:#101216; color:#fff; border-color:#101216; }
+  .chips button[aria-pressed="true"] { background:#16232E; color:#fff; border-color:#16232E; }
   #grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:12px; }
   #grid button { border-radius:10px; padding:18px 8px; font-size:13px; display:flex; flex-direction:column; align-items:center; gap:10px; }
-  #grid button:hover { background:#F6F4EF; }
+  #grid button:hover { background:#F3F5F4; }
   .g { width:56px; height:56px; display:flex; align-items:center; justify-content:center; font-size:46px; line-height:1; }
   .g svg { width:56px; height:56px; fill:none; stroke:currentColor; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
   dialog { border:0; border-radius:14px; padding:30px; width:min(560px,92vw); max-height:88vh; }
   dialog::backdrop { background:rgba(16,18,22,.45); }
   dialog .g { margin:0 auto 16px; transform:scale(1.4); }
   dialog h2 { text-align:center; margin:16px 0 30px; }
-  dialog h3 { font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:#6B6D72; margin:0 0 6px; }
+  dialog h3 { font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:#5A6870; margin:0 0 6px; }
   dialog p { margin:0 0 20px; }
   #close { display:block; margin:0 auto; padding:10px 22px; border-radius:100px; }
-  .up { display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin:0 0 30px; font-size:13px; color:#6B6D72; }
+  .up { display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin:0 0 30px; font-size:13px; color:#5A6870; }
   #file { position:absolute; width:1px; height:1px; opacity:0; }
-  .upbtn { cursor:pointer; background:#101216; color:#fff; border-radius:100px; padding:11px 22px; font-size:15px; }
-  #file:focus-visible + span, #file:focus-visible { outline:2px solid #2F6FB0; }
-  #example { display:flex; align-items:center; gap:10px; border-radius:100px; padding:5px 18px 5px 6px; font-size:14px; color:#101216; }
-  #example img { width:34px; height:34px; border:1px solid #E4E1DA; border-radius:50%; }
-  #result { background:#F6F4EF; border-radius:10px; padding:20px; margin:0 0 30px; }
+  .upbtn { cursor:pointer; background:#16232E; color:#fff; border-radius:100px; padding:11px 22px; font-size:15px; }
+  #file:focus-visible + span, #file:focus-visible { outline:2px solid #1F3A4D; }
+  #example { display:flex; align-items:center; gap:10px; border-radius:100px; padding:5px 18px 5px 6px; font-size:14px; color:#16232E; }
+  #example img { width:34px; height:34px; border:1px solid #DEE4E3; border-radius:50%; }
+  #result { background:#F3F5F4; border-radius:10px; padding:20px; margin:0 0 30px; }
   #prev { max-height:120px; max-width:100%; border-radius:8px; display:block; margin:0 0 16px; }
   #result p { margin:0 0 16px; }
   #matches { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:12px; }
   #grid button, #matches button { border-radius:10px; padding:18px 8px; font-size:13px; display:flex; flex-direction:column; align-items:center; gap:10px; }
-  .note { font-size:13px; color:#6B6D72; margin:60px 0 0; }
+  .note { font-size:13px; color:#5A6870; margin:60px 0 0; }
 </style>
 </head>
 <body>
@@ -302,7 +302,7 @@
     ,['Sacral chakra',v('<circle cx="32" cy="32" r="27" stroke="#E67E22"/><circle cx="32" cy="32" r="12" fill="#E67E22" stroke="none"/>'),'New Age','chakra energy orange new age','Creativity and pleasure.','Indian yogic and tantric traditions.','The familiar rainbow colours are a 20th-century Western addition. Meanings come from spiritual practice; they are not scientific or medical claims.']
     ,['Solar plexus chakra',v('<circle cx="32" cy="32" r="27" stroke="#E1B000"/><circle cx="32" cy="32" r="12" fill="#E1B000" stroke="none"/>'),'New Age','chakra energy yellow new age','Will and confidence.','Indian yogic and tantric traditions.','The familiar rainbow colours are a 20th-century Western addition. Meanings come from spiritual practice; they are not scientific or medical claims.']
     ,['Heart chakra',v('<circle cx="32" cy="32" r="27" stroke="#3F8F5B"/><circle cx="32" cy="32" r="12" fill="#3F8F5B" stroke="none"/>'),'New Age','chakra energy green new age','Love and compassion.','Indian yogic and tantric traditions.','The familiar rainbow colours are a 20th-century Western addition. Meanings come from spiritual practice; they are not scientific or medical claims.']
-    ,['Throat chakra',v('<circle cx="32" cy="32" r="27" stroke="#2F6FB0"/><circle cx="32" cy="32" r="12" fill="#2F6FB0" stroke="none"/>'),'New Age','chakra energy blue new age','Voice and truth.','Indian yogic and tantric traditions.','The familiar rainbow colours are a 20th-century Western addition. Meanings come from spiritual practice; they are not scientific or medical claims.']
+    ,['Throat chakra',v('<circle cx="32" cy="32" r="27" stroke="#1F3A4D"/><circle cx="32" cy="32" r="12" fill="#1F3A4D" stroke="none"/>'),'New Age','chakra energy blue new age','Voice and truth.','Indian yogic and tantric traditions.','The familiar rainbow colours are a 20th-century Western addition. Meanings come from spiritual practice; they are not scientific or medical claims.']
     ,['Third eye chakra',v('<circle cx="32" cy="32" r="27" stroke="#4B3F9E"/><circle cx="32" cy="32" r="12" fill="#4B3F9E" stroke="none"/>'),'New Age','chakra energy indigo new age','Intuition.','Indian yogic and tantric traditions.','The familiar rainbow colours are a 20th-century Western addition. Meanings come from spiritual practice; they are not scientific or medical claims.']
     ,['Crown chakra',v('<circle cx="32" cy="32" r="27" stroke="#8E5BB5"/><circle cx="32" cy="32" r="12" fill="#8E5BB5" stroke="none"/>'),'New Age','chakra energy violet new age','Connection to the whole.','Indian yogic and tantric traditions.','The familiar rainbow colours are a 20th-century Western addition. Meanings come from spiritual practice; they are not scientific or medical claims.']
     ,['Treble clef',v('<path d="M34 60c-8 4-14-4-8-6M34 58L30 12q2-14 9-6t-6 20q-18 12-13 24t22 8 8-20-18 4 4 14"/>'),'Music','g clef music','Fixes the note G on the staff; used for higher parts.','Western staff notation, developed in Europe from medieval times.','Its shape grew from the letter G.']
