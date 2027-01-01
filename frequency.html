@@ -20,13 +20,15 @@
   .row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
   .pill { background:#fff; color:#101216; border:1px solid #D9D7D2; border-radius:100px; padding:10px 20px; cursor:pointer; }
   .pill[aria-pressed="true"] { background:#101216; color:#fff; border-color:#101216; }
-  #stage { border-radius:12px; padding:60px 24px; text-align:center; border:1px solid #ECEAE5; transition:background .6s; }
-  #viz { display:block; width:min(380px,100%); aspect-ratio:1; margin:0 auto 30px; border-radius:10px; }
+  #stage { border-radius:12px; padding:24px 24px 60px; text-align:center; border:1px solid #ECEAE5; transition:background .6s; }
+  #vizwrap { position:relative; margin:0 auto 30px; }
+  #viz { display:block; width:100%; aspect-ratio:1; border-radius:10px; background:#000; }
+  #vizbar { position:absolute; right:12px; bottom:12px; display:flex; gap:8px; }
+  #vizbar button { background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.35); border-radius:100px; padding:8px 16px; font-size:14px; cursor:pointer; }
+  #vizwrap:fullscreen, #vizwrap.big { display:flex; align-items:center; justify-content:center; background:#000; margin:0; }
+  #vizwrap.big { position:fixed; inset:0; z-index:10; }
+  #vizwrap:fullscreen #viz, #vizwrap.big #viz { width:min(100vw,100vh); border-radius:0; }
   #scope { display:block; width:100%; max-width:560px; height:130px; margin:0 auto; background:#14161B; border-radius:10px; }
-  #full { display:block; margin:16px auto 0; background:none; border:none; color:#4A4C50; text-decoration:underline; cursor:pointer; }
-  #full[hidden] { display:none; }
-  #stage:fullscreen { display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:0; overflow:auto; background:#fff !important; }
-  #stage:fullscreen #viz { width:min(70vh,90vw); }
   #hz { font-size:48px; font-weight:800; font-variant-numeric:tabular-nums; }
   #play { background:#101216; color:#fff; border:none; border-radius:4px; padding:14px 40px; font-weight:700; cursor:pointer; }
   label { display:block; font-size:14px; font-weight:700; margin:30px 0 8px; }
@@ -49,14 +51,13 @@
   body.dark header { border-color:#23252B; }
   body.dark #lights { border-color:#3A3D45; }
   body.dark p, body.dark #stage p, body.dark #pacer p, body.dark .note { color:#B9B8B3 !important; }
-  body.dark #stage, body.dark #stage:fullscreen { background:#111317 !important; border-color:#23252B; color:#ECEAE5; }
-  body.dark #full { color:#B9B8B3; }
+  body.dark #stage { background:#111317 !important; border-color:#23252B; color:#ECEAE5; }
   body.dark .pill, body.dark input[type=number], body.dark textarea { background:#15171C !important; color:#ECEAE5; border-color:#3A3D45; }
   body.dark .pill[aria-pressed="true"], body.dark #play { background:#ECEAE5 !important; color:#101216; border-color:#ECEAE5; }
   body.dark #pacer, body.dark .note { background:#15171C; }
   body.dark #roll { background:#15171C !important; }
   body.dark #about a, body.dark main a { color:#8DB8EE !important; }
-  body.dark #viz, body.dark #scope { background:#08090B; }
+  body.dark #viz, body.dark #scope { background:#000; }
 </style>
 </head>
 <body>
@@ -65,7 +66,7 @@
 <main>
   <section>
     <h1>Frequency Room</h1>
-    <p>Answer three questions. Get a color and a tone, then watch it move through sacred geometry.</p>
+    <p>Answer three questions. Get a color and a tone, then watch it turn into moving light.</p>
     <div id="guide" aria-live="polite">
       <h2 id="q"></h2>
       <div class="row" id="answers"></div>
@@ -76,8 +77,8 @@
     <p id="why">Choose a color below, or turn the dial to any tone.</p>
     <p style="margin-top:-14px;"><a href="#about" style="color:#2A5F9E;">Read about this tone and try the guided practice</a></p>
     <div id="stage">
-      <canvas id="viz" aria-hidden="true"></canvas>
-      <div class="row" id="looks" style="justify-content:center; margin-bottom:30px;"><button type="button" class="pill" data-l="geo" aria-pressed="true">Geometry</button><button type="button" class="pill" data-l="light" aria-pressed="false">Light show</button></div>
+      <div id="vizwrap"><canvas id="viz" aria-hidden="true"></canvas><div id="vizbar"><button id="vplay" type="button">Play</button><button id="full" type="button">Full screen</button></div></div>
+      <div class="row" id="looks" style="justify-content:center; margin-bottom:30px;"><button type="button" class="pill" data-l="light" aria-pressed="true">Light show</button><button type="button" class="pill" data-l="geo" aria-pressed="false">Geometry</button></div>
       <canvas id="scope" role="img" aria-label="Live sound wave"></canvas>
       <p id="scopenote" style="font-size:13px; margin:8px 0 30px;">Live wave. Press Play, or show your voice.</p>
       <div id="hz"></div>
@@ -86,8 +87,7 @@
       <button id="play" type="button">Play</button>
       <p id="status" aria-live="polite" style="margin:16px 0 30px;">Stopped</p>
       <button id="mic" type="button" class="pill" aria-pressed="false">Show my voice live</button>
-      <p style="font-size:13px; margin:8px 0 0;">Hum or sing and the wave and geometry follow you. Sound stays on your device.</p>
-      <button id="full" type="button" hidden>Full screen</button>
+      <p style="font-size:13px; margin:8px 0 0;">Hum or sing and the wave and picture follow you. Sound stays on your device.</p>
     </div>
     <div class="row" id="presets" style="margin-top:30px;"></div>
     <article id="about">
@@ -207,7 +207,7 @@
   ];
   function lighten(hex) { return 'rgb(' + [1, 3, 5].map(function (at) { var v = parseInt(hex.substr(at, 2), 16); return Math.round(v + (255 - v) * 0.3); }).join(',') + ')'; }
   // Light show: mirrored arms of glowing dots that leave trails and bend with the live sound wave.
-  var look = 'geo', loud = 0, ARMS = [4, 5, 6, 8, 7, 5, 8];
+  var look = 'light', loud = 0, ARMS = [4, 5, 6, 8, 7, 5, 8];
   function hue(hex) {
     var c = [1, 3, 5].map(function (at) { return parseInt(hex.substr(at, 2), 16) / 255; });
     var max = Math.max.apply(null, c), span = max - Math.min.apply(null, c) || 1;
@@ -215,15 +215,15 @@
     return (h * 60 + 360) % 360;
   }
   function lightShow(size, d, peak, which) {
-    var arms = ARMS[which], base = hue(color), time = turn * 6, DOTS = 36;
+    var arms = ARMS[which], base = hue(color), time = turn * 6, DOTS = 52;
     loud += (Math.min(1, peak * 6) - loud) * (still ? 1 : 0.12);
-    g.fillStyle = still ? '#08090B' : 'rgba(8,9,11,0.16)'; g.fillRect(0, 0, size, size);
+    g.fillStyle = still ? '#000' : 'rgba(0,0,0,0.16)'; g.fillRect(0, 0, size, size);
     g.save(); g.translate(size / 2, size / 2); g.rotate(turn); g.globalCompositeOperation = 'lighter';
     var from = 0, span = d ? Math.round(ctx.sampleRate * 0.012) : 0;
     for (var s = 1; d && s < d.length - span; s++) { if (d[s - 1] < 0 && d[s] >= 0) { from = s; break; } }
     for (var i = 1; i <= DOTS; i++) {
       var k = i / DOTS, wave = d && peak > 0.002 ? d[from + Math.floor(k * (span - 1))] / Math.max(peak, 0.03) : 0;
-      var r = size * k * (0.34 + 0.1 * loud + 0.025 * Math.sin(time * 0.7));
+      var r = size * k * (0.43 + 0.045 * loud + 0.015 * Math.sin(time * 0.7));
       var curl = k * k * 2.6 * Math.sin(time * 0.23) + 0.16 * wave + 0.25 * k * Math.sin(time + k * 7);
       var dot = size / 360 * (0.6 + 1.6 * Math.sin(Math.PI * k) + 1.4 * loud * Math.abs(wave));
       var shade = (base + 90 * k - 30 + 360) % 360;
@@ -240,7 +240,7 @@
     $('mode').textContent = 'Light show · ' + arms + ' arms';
   }
   function draw(t) {
-    var size = Math.round(cv.clientWidth * (window.devicePixelRatio || 1));
+    var size = Math.min(1600, Math.round(cv.clientWidth * (window.devicePixelRatio || 1)));
     if (cv.width !== size) { cv.width = cv.height = size; }
     var source = micStream ? micAn : an, d = null, peak = 0, i;
     if (source) { d = new Float32Array(source.fftSize); source.getFloatTimeDomainData(d); for (i = 0; i < d.length; i++) { peak = Math.max(peak, Math.abs(d[i])); } }
@@ -324,7 +324,7 @@
   function stop(msg) {
     clearTimeout(timer);
     if (osc) { gain.gain.setTargetAtTime(0, ctx.currentTime, 0.1); osc.stop(ctx.currentTime + 0.5); osc = null; }
-    $('play').textContent = 'Play'; $('status').textContent = msg || 'Stopped';
+    $('play').textContent = $('vplay').textContent = 'Play'; $('status').textContent = msg || 'Stopped';
     if (breathing) { settle(); }
     if (still) { draw(0); }
   }
@@ -338,7 +338,7 @@
     gain.gain.setValueAtTime(0, ctx.currentTime); gain.gain.setTargetAtTime(level(), ctx.currentTime, 0.4);
     osc.connect(gain); gain.connect(out()); osc.start();
     timer = setTimeout(function () { stop('Session complete.'); }, mins * 60000);
-    $('play').textContent = 'Stop'; $('status').textContent = 'Playing for ' + mins + ' minutes';
+    $('play').textContent = $('vplay').textContent = 'Stop'; $('status').textContent = 'Playing for ' + mins + ' minutes';
     if (still) { draw(0); }
   }
   function pill(text, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = 'pill'; b.textContent = text; b.onclick = fn; return b; }
@@ -559,11 +559,20 @@
   };
   window.addEventListener('resize', drawRoll);
 
-  if ($('stage').requestFullscreen) {
-    $('full').hidden = false;
-    $('full').onclick = function () { if (document.fullscreenElement) { document.exitFullscreen(); } else { $('stage').requestFullscreen(); } };
-    document.addEventListener('fullscreenchange', function () { $('full').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; if (still) { draw(0); } });
+  // Full screen shows just the picture. Browsers without it (iPhone Safari) get a page-filling view instead.
+  var wrap = $('vizwrap');
+  function sized() {
+    var big = document.fullscreenElement === wrap || wrap.classList.contains('big');
+    $('full').textContent = big ? 'Exit full screen' : 'Full screen'; if (still) { draw(0); }
   }
+  $('full').onclick = function () {
+    if (document.fullscreenElement) { document.exitFullscreen(); }
+    else if (wrap.requestFullscreen) { wrap.requestFullscreen(); }
+    else { wrap.classList.toggle('big'); sized(); }
+  };
+  document.addEventListener('fullscreenchange', sized);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && wrap.classList.contains('big')) { wrap.classList.remove('big'); sized(); } });
+  $('vplay').onclick = function () { $('play').click(); };
   function lights(down) {
     document.body.classList.toggle('dark', down);
     $('lights').textContent = down ? 'Turn the lights up' : 'Turn the lights down';
