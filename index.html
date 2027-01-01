@@ -10,6 +10,22 @@
   body { margin: 0; }
   button { font-family: inherit; }
   .photo { display:block; width:100%; height:clamp(240px,38vw,460px); object-fit:cover; border-radius:10px; margin:0 0 30px; }
+  html { scroll-behavior:smooth; }
+  a[href^="#"] { color:inherit; text-decoration:none; }
+  .tool { display:flex; flex-direction:column; align-items:flex-start; text-align:left; gap:6px; background:#FFFFFF; border:1px solid #ECEAE5; border-radius:10px; padding:22px; cursor:pointer; color:#101216; }
+  .tool:hover, .tool:focus-visible { border-color:#2F6FB0; }
+  .tool .t { font-size:15px; font-weight:700; }
+  .tool .d { font-size:13px; color:#6B6D72; }
+  .tool .go { font-size:13px; font-weight:700; color:#2A5F9E; }
+  dialog { border:none; border-radius:12px; padding:30px; width:min(440px,92vw); text-align:center; color:#101216; }
+  dialog::backdrop { background:rgba(16,18,22,.5); }
+  dialog h3 { margin:0 0 30px; font-size:22px; }
+  .big { font-size:48px; font-weight:800; font-variant-numeric:tabular-nums; }
+  .act { display:inline-block; background:#2F6FB0; color:#fff; border:none; border-radius:4px; padding:12px 22px; font-size:15px; font-weight:700; cursor:pointer; margin:6px; text-decoration:none; }
+  .plain { background:#fff; color:#2A5F9E; border:1px solid #D9D7D2; }
+  textarea { width:100%; font:inherit; padding:12px; border:1px solid #D9D7D2; border-radius:8px; }
+  .note { font-size:13px; color:#5F6165; }
+  ul.saved { text-align:left; font-size:14px; padding-left:18px; }
   .mood-btn { background:#FFFFFF; color:#4A4C50; border:1px solid #D9D7D2; padding:10px 20px; border-radius:100px; font-size:14px; font-weight:600; cursor:pointer; }
   .mood-btn.active { background:#2F6FB0; color:#FFFFFF; border-color:#2F6FB0; }
 </style>
@@ -23,7 +39,7 @@
       <span style="font-weight:700; font-size:15px; letter-spacing:2px; text-transform:uppercase;">Broadcast Human</span>
     </div>
     <div style="display:flex; gap:28px; font-size:13px; color:#5F6165; letter-spacing:0.5px; flex-wrap:wrap;">
-      <span>The Spectrum</span><span>About</span><span>Contact</span>
+      <a href="#spectrum">The Spectrum</a><a href="#about">About</a>
     </div>
   </div>
 
@@ -33,7 +49,7 @@
       <h1 style="font-size:clamp(36px,6vw,64px); line-height:1.1; margin:0 0 26px; font-weight:800; letter-spacing:-1px; color:#101216;">The full spectrum<br>of being human.</h1>
       <p style="font-size:19px; color:#4A4C50; max-width:640px; margin:0 0 34px; font-weight:400;">Broadcast Human is sixty-five ways to come alive — in your body, your relationships, your mind, and the sky above all of it. No app to download. No streak to keep. Just the next thing to go do.</p>
       <div style="display:flex; gap:24px; flex-wrap:wrap; align-items:center;">
-        <button style="background:#2F6FB0; color:#fff; border:none; padding:14px 26px; border-radius:4px; font-size:15px; font-weight:700; cursor:pointer;">Start Somewhere ↓</button>
+        <a href="#start" style="background:#2F6FB0; color:#fff; border:none; padding:14px 26px; border-radius:4px; font-size:15px; font-weight:700; cursor:pointer;; text-decoration:none;">Start Somewhere ↓</a>
         <span style="font-family:ui-monospace,Menlo,monospace; font-size:13px; color:#6B6D72; letter-spacing:0.5px;">7 FREQUENCIES · 65 EXPERIENCES · 1 LIFE</span>
       </div>
     </div>
@@ -43,7 +59,7 @@
     <img class="photo" src="https://images.pexels.com/photos/5194003/pexels-photo-5194003.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/5194003/pexels-photo-5194003.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/5194003/pexels-photo-5194003.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/5194003/pexels-photo-5194003.jpeg?auto=compress&cs=tinysrgb&w=2400 2400w" sizes="(max-width: 1240px) 100vw, 1160px" style="object-position:50% 80%;margin:0 auto;max-width:1160px;" alt="A person looking up at the Milky Way">
   </div>
 
-  <div style="width:100%; box-sizing:border-box; background:#F6F4EF; padding:60px 40px;">
+  <div id="start" style="width:100%; box-sizing:border-box; background:#F6F4EF; padding:60px 40px;">
     <div style="max-width:900px; margin:0 auto;">
       <div style="font-size:12px; letter-spacing:3px; text-transform:uppercase; color:#5F6165; margin-bottom:16px;">Where Are You Right Now?</div>
       <h2 style="font-size:28px; margin:0 0 30px; font-weight:700; color:#101216;">Tell us how it feels in there.</h2>
@@ -68,30 +84,12 @@
       <div style="font-size:12px; letter-spacing:3px; text-transform:uppercase; color:#5F6165; margin-bottom:16px;">No Time To Think About It</div>
       <h2 style="font-size:28px; margin:0 0 30px; font-weight:700; color:#101216;">Start in the next two minutes.</h2>
       <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px;">
-        <div style="background:#FFFFFF; border:1px solid #ECEAE5; border-radius:10px; padding:22px; box-sizing:border-box;">
-          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Breathe for 2 Minutes</div>
-          <div style="font-size:13px; color:#6B6D72;">In for four, hold for four, out for six.</div>
-        </div>
-        <div style="background:#FFFFFF; border:1px solid #ECEAE5; border-radius:10px; padding:22px; box-sizing:border-box;">
-          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Step Outside Right Now</div>
-          <div style="font-size:13px; color:#6B6D72;">No destination. Just go stand in the air.</div>
-        </div>
-        <div style="background:#FFFFFF; border:1px solid #ECEAE5; border-radius:10px; padding:22px; box-sizing:border-box;">
-          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Text &quot;Thinking of You&quot;</div>
-          <div style="font-size:13px; color:#6B6D72;">To someone you haven&rsquo;t said it to lately.</div>
-        </div>
-        <div style="background:#FFFFFF; border:1px solid #ECEAE5; border-radius:10px; padding:22px; box-sizing:border-box;">
-          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Write One True Sentence</div>
-          <div style="font-size:13px; color:#6B6D72;">Nothing clever. Just true.</div>
-        </div>
-        <div style="background:#FFFFFF; border:1px solid #ECEAE5; border-radius:10px; padding:22px; box-sizing:border-box;">
-          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Look Up Tonight</div>
-          <div style="font-size:13px; color:#6B6D72;">Step away from every screen for five minutes.</div>
-        </div>
-        <div style="background:#FFFFFF; border:1px solid #ECEAE5; border-radius:10px; padding:22px; box-sizing:border-box;">
-          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Clean One Surface</div>
-          <div style="font-size:13px; color:#6B6D72;">Set a 10-minute timer. Just the one surface.</div>
-        </div>
+        <button type="button" class="tool" data-tool="breathe"><span class="t">Breathe for 2 Minutes</span><span class="d">In for four, hold for four, out for six.</span><span class="go">Start →</span></button>
+        <button type="button" class="tool" data-tool="outside"><span class="t">Step Outside Right Now</span><span class="d">No destination. Just go stand in the air.</span><span class="go">Start →</span></button>
+        <button type="button" class="tool" data-tool="text"><span class="t">Text &quot;Thinking of You&quot;</span><span class="d">To someone you haven&rsquo;t said it to lately.</span><span class="go">Start →</span></button>
+        <button type="button" class="tool" data-tool="sentence"><span class="t">Write One True Sentence</span><span class="d">Nothing clever. Just true.</span><span class="go">Start →</span></button>
+        <button type="button" class="tool" data-tool="sky"><span class="t">Look Up Tonight</span><span class="d">Step away from every screen for five minutes.</span><span class="go">Start →</span></button>
+        <button type="button" class="tool" data-tool="surface"><span class="t">Clean One Surface</span><span class="d">Set a 10-minute timer. Just the one surface.</span><span class="go">Start →</span></button>
       </div>
     </div>
   </div>
@@ -159,7 +157,7 @@
     </div>
   </div>
 
-  <div style="padding:60px 40px 30px; box-sizing:border-box;">
+  <div id="spectrum" style="padding:60px 40px 30px; box-sizing:border-box;">
     <div style="max-width:900px; margin:0 auto;">
       <div style="font-size:12px; letter-spacing:3px; text-transform:uppercase; color:#5F6165; margin-bottom:16px;">The Spectrum</div>
       <h2 style="font-size:32px; margin:0 0 18px; font-weight:800; color:#101216;">Seven frequencies. From the ground under your feet to the edge of the observable universe.</h2>
@@ -419,6 +417,14 @@
     </div>
   </div>
 
+  <div id="about" style="padding:60px 40px; border-top:1px solid #ECEAE5;">
+    <div style="max-width:900px; margin:0 auto;">
+      <div style="font-size:12px; letter-spacing:3px; text-transform:uppercase; color:#5F6165; margin-bottom:16px;">About</div>
+      <h2 style="font-size:28px; margin:0 0 30px; font-weight:700; color:#101216;">Less watching. More living.</h2>
+      <p style="font-size:16px; color:#4A4C50; max-width:700px; margin:0;">Broadcast Human is a cinematic media project about the wisdom of doing. This field guide is where it starts: small, real things to try in your body, your relationships, your mind and under the open sky.</p>
+    </div>
+  </div>
+
   <div style="width:100%; box-sizing:border-box; padding:60px 40px; border-top:1px solid #ECEAE5;">
     <div style="max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:30px;">
       <div>
@@ -430,12 +436,79 @@
         <div style="font-size:12px; color:#6B6D72; margin-top:10px;">Photos from <a href="https://www.pexels.com" style="color:#2A5F9E;">Pexels</a></div>
       </div>
       <div style="font-size:13px; color:#6B6D72; display:flex; gap:28px; flex-wrap:wrap;">
-        <span>The Spectrum</span><span>About</span><span>Contact</span>
+        <a href="#spectrum">The Spectrum</a><a href="#about">About</a>
       </div>
     </div>
   </div>
 
 </div>
+
+<dialog id="tool" aria-labelledby="tool-title">
+  <h3 id="tool-title"></h3>
+  <div id="tool-body"></div>
+  <form method="dialog"><button class="act plain">Close</button></form>
+</dialog>
+
+<script>
+(function () {
+  var dlg = document.getElementById('tool'), title = document.getElementById('tool-title'), body = document.getElementById('tool-body'), tick = null;
+  var tools = {
+    breathe: ['Breathe for 2 Minutes', 120],
+    outside: ['Step Outside Right Now', 120],
+    text: ['Text \u201cThinking of You\u201d'],
+    sentence: ['Write One True Sentence'],
+    sky: ['Look Up Tonight', 300],
+    surface: ['Clean One Surface', 600]
+  };
+  function stop() { clearInterval(tick); tick = null; }
+  function timer(key, secs) {
+    body.innerHTML = '<div class="big" id="clock"></div><p id="cue" aria-live="polite">Press start when you\u2019re ready.</p><button type="button" class="act" id="go">Start</button>';
+    var clock = document.getElementById('clock'), cue = document.getElementById('cue'), go = document.getElementById('go');
+    function show(n) { clock.textContent = Math.floor(n / 60) + ':' + ('0' + (n % 60)).slice(-2); }
+    function say(t) { if (cue.textContent !== t) { cue.textContent = t; } }
+    show(secs);
+    go.onclick = function () {
+      stop(); go.textContent = 'Restart';
+      var end = Date.now() + secs * 1000;
+      function step() {
+        var left = Math.max(0, Math.round((end - Date.now()) / 1000)), t = (secs - left) % 14;
+        show(left);
+        if (!left) { stop(); say('Done. Nice work.'); return; }
+        say(key === 'breathe' ? (t < 4 ? 'Breathe in' : t < 8 ? 'Hold' : 'Breathe out') : 'Go. This can wait for you.');
+      }
+      step(); tick = setInterval(step, 250);
+    };
+  }
+  function textTool() {
+    body.innerHTML = '<p>Thinking of you.</p><a class="act" href="sms:?&body=Thinking%20of%20you">Open my messages</a><button type="button" class="act plain" id="copy">Copy</button><p class="note">You choose who gets it, and you press send.</p>';
+    var copy = document.getElementById('copy');
+    copy.onclick = function () {
+      navigator.clipboard.writeText('Thinking of you.').then(function () { copy.textContent = 'Copied'; }, function () { copy.textContent = 'Couldn\u2019t copy'; });
+    };
+  }
+  function read() { try { return JSON.parse(localStorage.getItem('bh-sentences')) || []; } catch (e) { return []; } }
+  function sentenceTool() {
+    body.innerHTML = '<textarea id="line" rows="3" aria-label="One true sentence"></textarea><button type="button" class="act" id="save">Save</button><p class="note" id="msg">Saved only in this browser. Nothing is sent anywhere.</p><ul class="saved" id="list"></ul>';
+    var line = document.getElementById('line'), list = document.getElementById('list');
+    function draw() { list.textContent = ''; read().forEach(function (x) { var li = document.createElement('li'); li.textContent = x; list.appendChild(li); }); }
+    document.getElementById('save').onclick = function () {
+      var v = line.value.trim(); if (!v) { return; }
+      try { localStorage.setItem('bh-sentences', JSON.stringify([v].concat(read()).slice(0, 5))); line.value = ''; draw(); }
+      catch (e) { document.getElementById('msg').textContent = 'This browser won\u2019t save it.'; }
+    };
+    draw();
+  }
+  document.querySelectorAll('.tool').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var key = b.getAttribute('data-tool'), t = tools[key];
+      stop(); title.textContent = t[0];
+      if (t[1]) { timer(key, t[1]); } else if (key === 'text') { textTool(); } else { sentenceTool(); }
+      dlg.showModal();
+    });
+  });
+  dlg.addEventListener('close', stop);
+})();
+</script>
 
 <script>
 (function () {
