@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symbol Decoder — Broadcast Human</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; color:#101216; line-height:1.55; }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:20px; padding:20px 40px; border-bottom:1px solid #ECEAE5; font-size:14px; }
+  header a { color:inherit; text-decoration:none; } .brand { font-weight:700; letter-spacing:2px; text-transform:uppercase; }
+  main { max-width:1040px; margin:0 auto; padding:60px 24px; }
+  h1 { font-size:clamp(32px,6vw,52px); letter-spacing:-1px; line-height:1.1; margin:0 0 30px; }
+  p { color:#4A4C50; margin:0 0 30px; max-width:700px; }
+  input { width:100%; font:inherit; font-size:17px; padding:14px 18px; border:1px solid #D9D7D2; border-radius:100px; margin:0 0 16px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 30px; }
+  button { font:inherit; cursor:pointer; color:inherit; background:#fff; border:1px solid #E4E1DA; }
+  .chips button { border-radius:100px; padding:6px 14px; font-size:14px; }
+  .chips button[aria-pressed="true"] { background:#101216; color:#fff; border-color:#101216; }
+  #grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:12px; }
+  #grid button { border-radius:10px; padding:18px 8px; font-size:13px; display:flex; flex-direction:column; align-items:center; gap:10px; }
+  #grid button:hover { background:#F6F4EF; }
+  .g { width:56px; height:56px; display:flex; align-items:center; justify-content:center; font-size:46px; line-height:1; }
+  .g svg { width:56px; height:56px; fill:none; stroke:currentColor; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+  dialog { border:0; border-radius:14px; padding:30px; width:min(560px,92vw); max-height:88vh; }
+  dialog::backdrop { background:rgba(16,18,22,.45); }
+  dialog .g { margin:0 auto 16px; transform:scale(1.4); }
+  dialog h2 { text-align:center; margin:16px 0 30px; }
+  dialog h3 { font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:#6B6D72; margin:0 0 6px; }
+  dialog p { margin:0 0 20px; }
+  #close { display:block; margin:0 auto; padding:10px 22px; border-radius:100px; }
+  .note { font-size:13px; color:#6B6D72; margin:60px 0 0; }
+</style>
+</head>
+<body>
+<header><a class="brand" href="./">Broadcast Human</a><a href="./">← Back to the field guide</a></header>
+<main>
+  <h1>Symbol Decoder</h1>
+  <p>Seen a mark and wondered? Search its name or describe the shape (“eye”, “knot”, “circle”), then tap it for what it means, where it came from and what happened to it.</p>
+  <label for="q" style="position:absolute; left:-9999px;">Search symbols</label>
+  <input id="q" type="search" placeholder="Try eye, snake, star, Egypt, protection…">
+  <div class="chips" id="chips"></div>
+  <div id="grid"></div>
+  <p id="none" hidden>Nothing matches yet. Try a simpler shape word, or <a href="mailto:crewscreative253@gmail.com?subject=Symbol%20to%20decode">send us the symbol</a>.</p>
+  <p class="note">Short summaries. Symbols carry different meanings in different places and times, and many “ancient” meanings online are recent.</p>
+</main>
+<dialog id="d" aria-labelledby="dn"><div class="g" id="dg"></div><h2 id="dn"></h2><h3>Meaning</h3><p id="dm"></p><h3>Origin</h3><p id="do"></p><h3>History</h3><p id="dh"></p><button id="close">Close</button></dialog>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  var v = function (b) { return '<svg viewBox="0 0 64 64" aria-hidden="true">' + b + '</svg>'; };
+  var t = function (c) { return c + '\uFE0E'; };
+  // name, glyph, group, search words, meaning, origin, history
+  var S = [
+    ['Ankh',t('☥'),'Ancient','cross loop egypt life key','Life, and life beyond death.','Ancient Egypt, as a hieroglyph for the word “life”.','Gods are shown holding it to the noses of kings. Egyptian Christians adapted a looped cross, and it was revived in the 20th century.'],
+    ['Eye of Horus',v('<path d="M8 26Q32 8 56 26Q32 42 8 26Z"/><circle cx="32" cy="25" r="6"/><path d="M6 18Q32 0 58 18M30 39v17M36 39q2 18 20 12"/>'),'Ancient','eye egypt wedjat protection','Protection, healing and wholeness.','Ancient Egypt. Called the wedjat, the restored eye of the god Horus.','Worn as an amulet by the living and placed with the dead. The popular claim that its parts stand for fractions is doubted by some scholars.'],
+    ['Ouroboros',v('<path d="M40 11a23 23 0 1 1-16 0"/><path d="M24 11l12-4M24 11l10 8"/><path d="M21 11l14-7 2 13Z" fill="currentColor"/><circle cx="31" cy="10" r="1" stroke="#fff"/>'),'Ancient','snake serpent dragon circle tail eating','Endless cycles: ending feeds beginning.','Egypt, in a text from Tutankhamun’s tomb (1300s BCE).','Taken up by Greek alchemists and Gnostics. A related serpent, Jörmungandr, circles the world in Norse myth.'],
+    ['Labyrinth',v('<path d="M32 58V20M32 58a26 26 0 1 1 7-1M25 50a19 19 0 1 1 20-3M32 44a12 12 0 1 0-9-21"/>'),'Ancient','maze spiral circle path','A journey inward and back out.','Mediterranean; the classical design appears more than 3,000 years ago.','Tied in Greek myth to the Minotaur. Laid into medieval church floors and walked today as meditation.'],
+    ['Spiral triskele',v('<path d="M32 32c0-10 14-14 16-4s-12 12-12 2M32 32c9 5 6 19-4 17s-5-17 3-11M32 32c-9 5-20-5-13-12s17 4 8 8"/>'),'Celtic and Norse','three spiral celtic ireland','Motion and things in threes. No original explanation survives.','Carved at Newgrange in Ireland around 3200 BCE, long before the Celts.','Later common in Celtic art and widely read today as a Celtic symbol.'],
+    ['Triquetra',v('<path d="M32 6C48 18 48 36 32 46C16 36 16 18 32 6ZM8 48C10 30 26 22 44 30C42 46 24 54 8 48ZM56 48C40 54 22 46 20 30C38 22 54 30 56 48Z"/>'),'Celtic and Norse','knot three celtic trinity','Unity of three things.','Found in early medieval art of northern Europe.','Used in Christian manuscripts and churches, often read as the Trinity. Many pagan meanings given to it today are modern.'],
+    ['Valknut',v('<path d="M32 4L46 28H18ZM20 30l14 24H6ZM44 30l14 24H30Z"/>'),'Celtic and Norse','triangle knot norse viking odin','Linked with the dead and perhaps with Odin.','Viking Age carvings in Scandinavia.','The name is modern and its first meaning is unknown.'],
+    ['Thor’s hammer',v('<path d="M29 6h6v32h15v18l-18 4-18-4V38h15Z"/>'),'Celtic and Norse','hammer mjolnir norse viking thor','Strength, protection and blessing.','Norse: Mjölnir, the hammer of the thunder god.','Worn as small pendants in the Viking Age, sometimes in answer to Christian crosses. Revived by modern heathens.'],
+    ['Latin cross',t('✝'),'Faith','cross christian','In Christianity, the death and resurrection of Jesus.','The Roman cross was a method of execution.','Early Christians used it sparingly; it became the main Christian sign after the 300s.'],
+    ['Ichthys',v('<path d="M6 44C22 14 46 14 58 40M6 20c16 30 40 30 52 4"/>'),'Faith','fish christian jesus','A confession of faith in Jesus.','Early Christians. The Greek word for fish spells the initials of “Jesus Christ, God’s Son, Savior”.','Used in the catacombs, often said to be a secret sign. Popular again since the 1970s.'],
+    ['Star of David',t('✡'),'Faith','star six jewish judaism hexagram','Jewish identity.','The six-pointed star appears as decoration in many ancient cultures.','It became a general Jewish emblem in recent centuries. The Nazis forced Jews to wear it; it is now on the flag of Israel.'],
+    ['Star and crescent',t('☪'),'Faith','moon star islam muslim ottoman','Widely taken to stand for Islam.','Much older than Islam; seen on coins of Byzantium.','Spread through the Ottoman flag. Islam has no official symbol, and some Muslims do not use it.'],
+    ['Dharma wheel',t('☸'),'Faith','wheel circle eight buddhism buddha','The Buddha’s teaching; eight spokes for the Eightfold Path.','Ancient India.','One of the oldest Buddhist emblems. A related wheel sits on India’s flag.'],
+    ['Om',t('ॐ'),'Faith','om aum sound hindu yoga','A sacred syllable, the sound of ultimate reality.','The Vedic and Upanishadic traditions of India.','Chanted in Hinduism, Buddhism and Jainism, and now common in yoga studios. Sikhism has a related sign, Ik Onkar.'],
+    ['Yin and yang',t('☯'),'Faith','circle black white balance china tao','Opposites that depend on and turn into each other.','Chinese philosophy.','The ideas are more than 2,000 years old; the familiar swirl diagram took shape much later.'],
+    ['Ensō',v('<path d="M44 12C28 4 8 16 9 34s20 28 35 20S60 28 50 18" stroke-width="7"/>'),'Faith','circle brush zen japan','Presence, emptiness and the whole, in one stroke.','Zen Buddhism in East Asia.','Painted as a practice. Left open or closed as the painter chooses.'],
+    ['Hamsa',v('<path d="M12 40c-6-6-2-14 6-8V16c0-5 8-5 8 0V10c0-6 12-6 12 0v6c0-5 8-5 8 0v16c8-6 12 2 6 8-2 14-10 20-20 20S14 54 12 40Z"/><circle cx="32" cy="42" r="5"/>'),'Protection','hand eye amulet','Protection against harm and envy.','Middle East and North Africa, with roots often traced to ancient hand amulets.','Shared by Jewish, Muslim and other communities, under names such as the Hand of Fatima or Miriam.'],
+    ['Nazar (evil eye bead)',v('<circle cx="32" cy="32" r="26"/><circle cx="32" cy="32" r="16"/><circle cx="32" cy="32" r="6" fill="currentColor"/>'),'Protection','eye circle blue bead turkey greece','Turns away the envious stare.','The evil eye belief is ancient around the Mediterranean and West Asia.','Blue glass beads are still hung in homes, cars and on babies’ clothes, especially in Turkey and Greece.'],
+    ['Pentagram',v('<path d="M32 5L48 56L5 24H59L16 56Z"/>'),'Protection','star five wicca pythagoras','Has meant health, the five wounds of Christ, and the elements.','Drawn in ancient Mesopotamia.','Used by Pythagoreans and medieval Christians. Now a common Wiccan sign; the inverted form is linked with modern Satanism.'],
+    ['Swastika',t('卍'),'Protection','cross hooks sun luck hindu buddhist nazi','Good fortune in Hinduism, Buddhism and Jainism. In the West, a symbol of Nazi hate and genocide.','Used thousands of years ago across Eurasia; the name is Sanskrit for well-being.','The Nazi party took it in 1920. It remains sacred to many in Asia, and is restricted or banned as a Nazi emblem in some countries.'],
+    ['Flower of Life',v('<g stroke-width="2"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="32" r="14"/><circle cx="46" cy="32" r="14"/><circle cx="18" cy="32" r="14"/><circle cx="39" cy="20" r="14"/><circle cx="25" cy="20" r="14"/><circle cx="39" cy="44" r="14"/><circle cx="25" cy="44" r="14"/></g>'),'Modern readings','circles geometry sacred','Often read today as the pattern of creation.','Overlapping-circle rosettes appear in ancient decoration.','The name and most of the cosmic meaning date from the late 20th century.'],
+    ['Infinity',t('∞'),'Science','eight loop math forever','Without end.','Introduced in mathematics by John Wallis in 1655.','Moved from math into jewelry and tattoos as a sign of lasting bonds.'],
+    ['Rod of Asclepius',t('⚕'),'Science','snake staff medicine doctor','Medicine and healing.','Asclepius, Greek god of healing.','One snake, one staff. Often confused with the two-snake caduceus.'],
+    ['Caduceus',t('☤'),'Science','snake wings staff hermes','Heralds, trade and negotiation.','The staff of Hermes, messenger of the gods.','Became a medical logo largely through US use around 1900, which many consider a mix-up.'],
+    ['Venus',t('♀'),'Science','circle cross female woman planet','The planet Venus, and female.','Old astronomical and alchemical notation.','Alchemists used it for copper; Linnaeus used it for female in the 1700s.'],
+    ['Mars',t('♂'),'Science','circle arrow male man planet','The planet Mars, and male.','Old astronomical and alchemical notation.','Alchemists used it for iron; Linnaeus used it for male.'],
+    ['Peace sign',t('☮'),'Modern','circle peace protest','Peace.','Designed by Gerald Holtom in 1958 for British nuclear disarmament.','It combines the flag-signal letters N and D, and spread worldwide with the 1960s protests.'],
+    ['Ampersand',t('&'),'Modern','and letter','And.','Roman scribes joining the letters of “et”, Latin for “and”.','Once recited at the end of the alphabet as “and per se and”, which gave the name.'],
+    ['At sign',t('@'),'Modern','a circle email','At.','Used for centuries in trade and bookkeeping.','Ray Tomlinson chose it for email addresses in 1971.']
+  ];
+  var group = 'All';
+  ['All'].concat(S.map(function (s) { return s[2]; }).filter(function (g, i, a) { return a.indexOf(g) === i; })).forEach(function (g) {
+    var b = document.createElement('button'); b.textContent = g; b.setAttribute('aria-pressed', g === 'All');
+    b.onclick = function () { group = g; [].forEach.call($('chips').children, function (c) { c.setAttribute('aria-pressed', c === b); }); draw(); };
+    $('chips').appendChild(b);
+  });
+  function draw() {
+    var words = $('q').value.toLowerCase().trim().split(/\s+/);
+    $('grid').innerHTML = '';
+    var hits = S.filter(function (s) {
+      var hay = (s[0] + ' ' + s[2] + ' ' + s[3] + ' ' + s[4] + ' ' + s[5]).toLowerCase();
+      return (group === 'All' || s[2] === group) && words.every(function (w) { return hay.indexOf(w) > -1; });
+    });
+    hits.forEach(function (s) {
+      var b = document.createElement('button');
+      b.innerHTML = '<span class="g" aria-hidden="true">' + s[1] + '</span><span>' + s[0] + '</span>';
+      b.onclick = function () { $('dg').innerHTML = s[1]; $('dn').textContent = s[0]; $('dm').textContent = s[4]; $('do').textContent = s[5]; $('dh').textContent = s[6]; $('d').showModal(); };
+      $('grid').appendChild(b);
+    });
+    $('none').hidden = hits.length > 0;
+  }
+  $('q').addEventListener('input', draw);
+  $('close').onclick = function () { $('d').close(); };
+  draw();
+})();
+</script>
+</body>
+</html>
