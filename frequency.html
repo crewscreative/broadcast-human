@@ -37,6 +37,16 @@
   body.tinted p { color:inherit; }
   #stage { color:#101216; }
   body.tinted #stage p, body.tinted .note { color:#101216; }
+  #about { padding-top:60px; }
+  #about h3 { font-size:18px; margin:60px 0 30px; }
+  #about a { color:#2A5F9E; }
+  .meta { font-size:14px; }
+  .aff { font-size:22px; font-weight:700; }
+  #gsteps { padding-left:20px; margin:0 0 30px; } #gsteps li { margin-bottom:8px; }
+  #pacer { text-align:center; background:#F6F4EF; color:#101216; border-radius:12px; padding:30px; margin-bottom:30px; }
+  #pacer p { color:#101216 !important; margin:30px 0; }
+  #orb { width:110px; height:110px; margin:0 auto; border-radius:50%; transform:scale(.6); transition:transform 4s ease-in-out; }
+  #journal { box-sizing:border-box; width:100%; font:inherit; padding:12px; border:1px solid #D9D7D2; border-radius:8px; margin-bottom:8px; }
   .note { font-size:14px; background:#F6F4EF; border-radius:10px; padding:20px; margin:60px 0 0; }
 </style>
 </head>
@@ -54,6 +64,7 @@
   <section>
     <h2 id="match">Or pick your own</h2>
     <p id="why">Choose a color below, or turn the dial to any tone.</p>
+    <p style="margin-top:-14px;"><a href="#about" style="color:#2A5F9E;">Read about this tone and try the guided practice</a></p>
     <div id="stage">
       <canvas id="viz" aria-hidden="true"></canvas>
       <canvas id="scope" role="img" aria-label="Live sound wave"></canvas>
@@ -68,6 +79,24 @@
       <button id="full" type="button" hidden>Full screen</button>
     </div>
     <div class="row" id="presets" style="margin-top:30px;"></div>
+    <article id="about">
+      <h2 id="gt"></h2>
+      <p id="gmeta" class="meta"></p>
+      <p id="gthemes"></p>
+      <p id="gaff" class="aff"></p>
+      <h3>Guided practice</h3>
+      <ol id="gsteps"></ol>
+      <div id="pacer"><div id="orb" aria-hidden="true"></div><p id="cue" aria-live="polite">Breathe in for 4, out for 6.</p><button id="practice" type="button" class="pill">Start guided practice</button></div>
+      <p class="meta">Breathe comfortably. Stop if you feel dizzy, and don’t do this while driving or in water.</p>
+      <h3>Journal</h3>
+      <label for="journal" id="gprompt" style="margin-top:0;"></label>
+      <textarea id="journal" rows="4"></textarea>
+      <p class="meta">Saved on this device only.</p>
+      <h3>The figure</h3>
+      <p id="gfig"></p>
+      <p><a href="symbols.html">Explore more symbols in the Symbol Library</a></p>
+      <p class="note">Where this comes from: the seven centers grow out of Indian yogic and tantric traditions, and these tone numbers are a modern “solfeggio” set popularised from the 1970s. Pairing the two is also modern. There is no good scientific evidence that a particular frequency heals the body. Use it as a focus for attention and rest, not as treatment.</p>
+    </article>
     <label for="dial">Frequency (20 to 2000 Hz)</label>
     <input type="range" id="dial" min="20" max="2000" step="1">
     <input type="number" id="num" min="20" max="2000" step="1" aria-label="Frequency in hertz">
@@ -201,11 +230,45 @@
 
   function near() { return F.reduce(function (a, b) { return Math.abs(b.hz - hz) < Math.abs(a.hz - hz) ? b : a; }); }
   function level() { return ($('vol').value / 100) * (wave === 'square' ? 0.06 : 0.2); }
+  var G = [["Muladhara", "Earth", "LAM", "Base of the spine", "G", "The root is about the ground under you: safety, home, body, money worries, the basics. People turn to it when life feels shaky or their head is racing ahead of their feet.", "I am here. I have what I need for this moment.", "Seven circles, read in many traditions as the first steps of creation.", ["Feet flat on the floor. Notice heel, ball and toes.", "Breathe out longer than you breathe in.", "On each out-breath, say “LAM” low and slow.", "Name five things you can see."], "What makes me feel steady, and when did I last have it?"], ["Svadhishthana", "Water", "VAM", "Lower belly", "G♯", "This center is linked with flow: pleasure, play, feeling and making things for the fun of it. Reach for it when everything has become a task.", "I can feel this and let it move.", "Two circles sharing a middle: the meeting of two things that makes a third.", ["Sit or stand and circle your hips or shoulders slowly.", "Change direction when you feel like it.", "Let “VAM” ride out on each breath.", "Drink a glass of water and actually taste it."], "What did I love making before I worried whether it was good?"], ["Manipura", "Fire", "RAM", "Above the navel", "C", "The solar plexus stands for will and confidence: deciding, starting, holding a boundary. It suits the moment before something you have been putting off.", "I can take the next step.", "Nineteen overlapping circles, a pattern often used to show how everything connects.", ["Sit tall and let your ribs open wide.", "Breathe into your belly and feel it rise.", "Say “RAM” with some strength.", "Choose one small task and do it right after."], "What one thing would I be proud to finish today?"], ["Anahata", "Air", "YAM", "Center of the chest", "D♯", "The heart center is about connection: love, grief, forgiveness and the kindness you give yourself. It sits midway, joining the three centers below with the three above.", "I can give care and let it in.", "Two interlocking triangles, often read as above and below in balance.", ["Rest a hand on your chest and feel it move.", "Picture someone who is easy to love. Breathe with them in mind.", "Offer the same warmth to yourself, then to someone harder.", "Send one message to a person you miss."], "Who has been on my mind, and what do I wish they knew?"], ["Vishuddha", "Space (ether)", "HAM", "Throat", "F♯", "The throat is your voice: saying what is true, asking for what you need, and listening well. Try it before a hard conversation.", "I can say it simply and kindly.", "Thirteen circles joined by straight lines, a figure said to hold the basic solid shapes.", ["Drop your jaw and let your neck soften.", "Hum gently and notice where it buzzes.", "Open the hum into “HAM”.", "Say one true sentence out loud."], "What have I been wanting to say, and to whom?"], ["Ajna", "Light", "OM", "Between the eyebrows", "G♯", "The third eye is linked with insight: noticing patterns, trusting a hunch and then checking it. It suits quiet thinking and creative problems.", "I can be still long enough to see.", "Circles turning around one center, like a ring seen from above.", ["Dim the screen and close your eyes.", "Rest your attention behind your forehead.", "Let “OM” fade into silence on each breath.", "Write down the first idea that arrives."], "What do I already know but keep talking myself out of?"], ["Sahasrara", "Beyond the elements", "Silence, or AUM", "Top of the head", "B", "The crown points past the self: wonder, meaning, belonging to something larger. There is nothing to fix here. The practice is mostly to receive.", "I am part of something bigger.", "Opening petals, echoing the thousand-petalled lotus the crown is named for.", ["Step outside or find a window and look at the sky.", "Let your breathing do what it wants.", "Sit in quiet for a full minute.", "Name one thing that filled you with awe."], "When did I last feel small in a good way?"]];
+  var shown = -1, breathing = null;
+  function guide(i, exact) {
+    var d = G[i], f = F[i];
+    $('gt').textContent = (exact ? 'About ' : 'Closest match: ') + f.k + ', ' + f.hz + ' Hz';
+    if (i === shown) { return; }
+    shown = i;
+    $('gmeta').textContent = [d[0], 'Element: ' + d[1], 'Seed sound: ' + d[2], d[3], 'Closest piano note: ' + d[4]].join(' · ');
+    $('gthemes').textContent = d[5]; $('gaff').textContent = '“' + d[6] + '”'; $('gfig').textContent = SHAPES[i] + '. ' + d[7];
+    $('gsteps').textContent = '';
+    d[8].forEach(function (t) { var li = document.createElement('li'); li.textContent = t; $('gsteps').appendChild(li); });
+    $('gprompt').textContent = d[9]; $('orb').style.background = f.c;
+    var saved = ''; try { saved = localStorage.getItem('bh-journal-' + i) || ''; } catch (e) {}
+    $('journal').value = saved;
+  }
+  function settle(text) {
+    clearTimeout(breathing); breathing = null;
+    $('orb').style.transitionDuration = '1s'; $('orb').style.transform = 'scale(.6)';
+    $('practice').textContent = 'Start guided practice'; $('cue').textContent = text || 'Breathe in for 4, out for 6.';
+  }
+  function breathe(inward) {
+    if (!osc) { settle('Well done. Take a moment before you move on.'); return; }
+    var secs = inward ? 4 : 6;
+    $('cue').textContent = inward ? 'Breathe in…' : 'Breathe out…';
+    $('orb').style.transitionDuration = secs + 's'; $('orb').style.transform = inward ? 'scale(1)' : 'scale(.6)';
+    breathing = setTimeout(function () { breathe(!inward); }, secs * 1000);
+  }
+  function practice() {
+    if (breathing) { stop(); settle(); return; }
+    if (!osc) { play(); }
+    if (!osc) { return; }
+    $('practice').textContent = 'Stop practice'; breathe(true);
+  }
   function paint() {
     var f = near(), exact = f.hz === hz;
     $('hz').textContent = hz + ' Hz';
     $('name').textContent = exact ? f.k + ' · ' + f.feel : 'Your own tone · color borrowed from ' + f.k;
     color = f.c;
+    guide(F.indexOf(f), exact);
     $('stage').style.background = 'linear-gradient(' + f.c + '14,' + f.c + '14), #fff';
     if (still) { draw(0); }
     $('dial').value = hz; if (document.activeElement !== $('num')) { $('num').value = hz; }
@@ -217,6 +280,7 @@
     clearTimeout(timer);
     if (osc) { gain.gain.setTargetAtTime(0, ctx.currentTime, 0.1); osc.stop(ctx.currentTime + 0.5); osc = null; }
     $('play').textContent = 'Play'; $('status').textContent = msg || 'Stopped';
+    if (breathing) { settle(); }
     if (still) { draw(0); }
   }
   function play() {
@@ -439,6 +503,8 @@
   }
   $('rec').onclick = record;
   $('mic').onclick = mic;
+  $('practice').onclick = practice;
+  $('journal').oninput = function () { try { localStorage.setItem('bh-journal-' + shown, this.value); } catch (e) {} };
   scopeLoop();
   $('echo').onclick = echo;
   $('voice').onclick = function () {
