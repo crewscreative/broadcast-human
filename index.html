@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broadcast Human — The Full Spectrum</title>
+<meta name="description" content="Broadcast Human is sixty-five ways to come alive — in your body, your relationships, your mind, and the sky above all of it.">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  button { font-family: inherit; }
+  .mood-btn { background:#FFFFFF; color:#4A4C50; border:1px solid #D9D7D2; padding:10px 20px; border-radius:100px; font-size:14px; font-weight:600; cursor:pointer; }
+  .mood-btn.active { background:#2F6FB0; color:#FFFFFF; border-color:#2F6FB0; }
+</style>
+</head>
+<body>
+<div style="width:100%; max-width:100%; box-sizing:border-box; background:#FFFFFF; color:#16181C; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; line-height:1.5; overflow-x:hidden;">
+
+  <div style="width:100%; box-sizing:border-box; border-bottom:1px solid #ECEAE5; padding:20px 40px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div style="width:10px; height:10px; border-radius:50%; background:#2F6FB0;"></div>
+      <span style="font-weight:700; font-size:15px; letter-spacing:2px; text-transform:uppercase;">Broadcast Human</span>
+    </div>
+    <div style="display:flex; gap:28px; font-size:13px; color:#5F6165; letter-spacing:0.5px; flex-wrap:wrap;">
+      <span>The Spectrum</span><span>About</span><span>Contact</span>
+    </div>
+  </div>
+
+  <div style="padding:100px 40px 70px; box-sizing:border-box;">
+    <div style="max-width:900px; margin:0 auto;">
+      <div style="font-size:12px; letter-spacing:3px; text-transform:uppercase; color:#2A5F9E; font-weight:700; margin-bottom:22px;">A Cinematic Field Guide To Being Alive</div>
+      <h1 style="font-size:clamp(36px,6vw,64px); line-height:1.1; margin:0 0 26px; font-weight:800; letter-spacing:-1px; color:#101216;">The full spectrum<br>of being human.</h1>
+      <p style="font-size:19px; color:#4A4C50; max-width:640px; margin:0 0 34px; font-weight:400;">Broadcast Human is sixty-five ways to come alive — in your body, your relationships, your mind, and the sky above all of it. No app to download. No streak to keep. Just the next thing to go do.</p>
+      <div style="display:flex; gap:24px; flex-wrap:wrap; align-items:center;">
+        <button style="background:#2F6FB0; color:#fff; border:none; padding:14px 26px; border-radius:4px; font-size:15px; font-weight:700; cursor:pointer;">Start Somewhere ↓</button>
+        <span style="font-family:ui-monospace,Menlo,monospace; font-size:13px; color:#6B6D72; letter-spacing:0.5px;">7 FREQUENCIES · 65 EXPERIENCES · 1 LIFE</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="width:100%; box-sizing:border-box; background:#F6F4EF; padding:70px 40px;">
+    <div style="max-width:900px; margin:0 auto;">
+      <div style="font-size:12px; letter-spacing:3px; text-transform:uppercase; color:#5F6165; margin-bottom:16px;">Where Are You Right Now?</div>
+      <h2 style="font-size:28px; margin:0 0 30px; font-weight:700; color:#101216;">Tell us how it feels in there.</h2>
+      <div id="mood-buttons" style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:30px;">
+        <button class="mood-btn active" data-mood="stuck">Stuck</button>
+        <button class="mood-btn" data-mood="restless">Restless</button>
+        <button class="mood-btn" data-mood="heavy">Heavy</button>
+        <button class="mood-btn" data-mood="searching">Searching</button>
+        <button class="mood-btn" data-mood="numb">Numb</button>
+        <button class="mood-btn" data-mood="alive">Alive</button>
+      </div>
+      <div style="background:#FFFFFF; border:1px solid #ECEAE5; border-radius:10px; padding:30px; display:flex; flex-direction:column; gap:10px; box-sizing:border-box;">
+        <div style="font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#6B6D72;">Try this</div>
+        <div id="suggestion-text" style="font-size:22px; font-weight:700; color:#101216;">Walk Until You&rsquo;re Lost — Root</div>
+        <div id="suggestion-note" style="font-size:15px; color:#4A4C50;">Get the body moving before the mind untangles itself.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:70px 40px; box-sizing:border-box;">
+    <div style="max-width:1160px; margin:0 auto;">
+      <div style="font-size:12px; letter-spacing:3px; text-transform:uppercase; color:#5F6165; margin-bottom:16px;">No Time To Think About It</div>
+      <h2 style="font-size:28px; margin:0 0 30px; font-weight:700; color:#101216;">Start in the next two minutes.</h2>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px;">
+        <div style="background:#FFFFFF; border:1px solid #ECEAE5; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Breathe for 2 Minutes</div>
+          <div style="font-size:13px; color:#6B6D72;">In for four, hold for four, out for six.</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #ECEAE5; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Step Outside Right Now</div>
+          <div style="font-size:13px; color:#6B6D72;">No destination. Just go stand in the air.</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #ECEAE5; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Text &quot;Thinking of You&quot;</div>
+          <div style="font-size:13px; color:#6B6D72;">To someone you haven&rsquo;t said it to lately.</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #ECEAE5; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Write One True Sentence</div>
+          <div style="font-size:13px; color:#6B6D72;">Nothing clever. Just true.</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #ECEAE5; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Look Up Tonight</div>
+          <div style="font-size:13px; color:#6B6D72;">Step away from every screen for five minutes.</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #ECEAE5; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Clean One Surface</div>
+          <div style="font-size:13px; color:#6B6D72;">Set a 10-minute timer. Just the one surface.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="width:100%; box-sizing:border-box; background:#F6F4EF; padding:70px 40px;">
+    <div style="max-width:1160px; margin:0 auto;">
+      <div style="font-size:12px; letter-spacing:3px; text-transform:uppercase; color:#5F6165; margin-bottom:16px;">Most Lived</div>
+      <h2 style="font-size:28px; margin:0 0 30px; font-weight:700; color:#101216;">What people keep coming back to.</h2>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:0 40px;">
+        <div>
+          <div style="display:flex; gap:16px; align-items:center; padding:14px 0; border-bottom:1px solid #E6E4DF;">
+            <span style="font-family:ui-monospace,Menlo,monospace; font-size:14px; color:#6B6D72; width:22px;">01</span>
+            <span style="flex:1; font-size:15px; font-weight:600; color:#101216;">Stargaze Somewhere Truly Dark</span>
+            <span style="width:8px; height:8px; border-radius:50%; background:#B9A7D9; flex-shrink:0;"></span>
+          </div>
+          <div style="display:flex; gap:16px; align-items:center; padding:14px 0; border-bottom:1px solid #E6E4DF;">
+            <span style="font-family:ui-monospace,Menlo,monospace; font-size:14px; color:#6B6D72; width:22px;">02</span>
+            <span style="flex:1; font-size:15px; font-weight:600; color:#101216;">Cold Plunge</span>
+            <span style="width:8px; height:8px; border-radius:50%; background:#B6462B; flex-shrink:0;"></span>
+          </div>
+          <div style="display:flex; gap:16px; align-items:center; padding:14px 0; border-bottom:1px solid #E6E4DF;">
+            <span style="font-family:ui-monospace,Menlo,monospace; font-size:14px; color:#6B6D72; width:22px;">03</span>
+            <span style="flex:1; font-size:15px; font-weight:600; color:#101216;">Tell Someone You Love Them First</span>
+            <span style="width:8px; height:8px; border-radius:50%; background:#5C8A6A; flex-shrink:0;"></span>
+          </div>
+          <div style="display:flex; gap:16px; align-items:center; padding:14px 0; border-bottom:1px solid #E6E4DF;">
+            <span style="font-family:ui-monospace,Menlo,monospace; font-size:14px; color:#6B6D72; width:22px;">04</span>
+            <span style="flex:1; font-size:15px; font-weight:600; color:#101216;">Meditate 20 Minutes in Silence</span>
+            <span style="width:8px; height:8px; border-radius:50%; background:#6B5CA6; flex-shrink:0;"></span>
+          </div>
+          <div style="display:flex; gap:16px; align-items:center; padding:14px 0;">
+            <span style="font-family:ui-monospace,Menlo,monospace; font-size:14px; color:#6B6D72; width:22px;">05</span>
+            <span style="flex:1; font-size:15px; font-weight:600; color:#101216;">Say the Unsaid Thing</span>
+            <span style="width:8px; height:8px; border-radius:50%; background:#2F6FB0; flex-shrink:0;"></span>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex; gap:16px; align-items:center; padding:14px 0; border-bottom:1px solid #E6E4DF;">
+            <span style="font-family:ui-monospace,Menlo,monospace; font-size:14px; color:#6B6D72; width:22px;">06</span>
+            <span style="flex:1; font-size:15px; font-weight:600; color:#101216;">Do the Thing You&rsquo;ve Been Avoiding</span>
+            <span style="width:8px; height:8px; border-radius:50%; background:#C9A227; flex-shrink:0;"></span>
+          </div>
+          <div style="display:flex; gap:16px; align-items:center; padding:14px 0; border-bottom:1px solid #E6E4DF;">
+            <span style="font-family:ui-monospace,Menlo,monospace; font-size:14px; color:#6B6D72; width:22px;">07</span>
+            <span style="flex:1; font-size:15px; font-weight:600; color:#101216;">Cook From Scratch</span>
+            <span style="width:8px; height:8px; border-radius:50%; background:#D98A2B; flex-shrink:0;"></span>
+          </div>
+          <div style="display:flex; gap:16px; align-items:center; padding:14px 0; border-bottom:1px solid #E6E4DF;">
+            <span style="font-family:ui-monospace,Menlo,monospace; font-size:14px; color:#6B6D72; width:22px;">08</span>
+            <span style="flex:1; font-size:15px; font-weight:600; color:#101216;">Sleep Under Stars</span>
+            <span style="width:8px; height:8px; border-radius:50%; background:#B6462B; flex-shrink:0;"></span>
+          </div>
+          <div style="display:flex; gap:16px; align-items:center; padding:14px 0; border-bottom:1px solid #E6E4DF;">
+            <span style="font-family:ui-monospace,Menlo,monospace; font-size:14px; color:#6B6D72; width:22px;">09</span>
+            <span style="flex:1; font-size:15px; font-weight:600; color:#101216;">Unplug for 24 Hours</span>
+            <span style="width:8px; height:8px; border-radius:50%; background:#6B5CA6; flex-shrink:0;"></span>
+          </div>
+          <div style="display:flex; gap:16px; align-items:center; padding:14px 0;">
+            <span style="font-family:ui-monospace,Menlo,monospace; font-size:14px; color:#6B6D72; width:22px;">10</span>
+            <span style="flex:1; font-size:15px; font-weight:600; color:#101216;">Record Your Story</span>
+            <span style="width:8px; height:8px; border-radius:50%; background:#2F6FB0; flex-shrink:0;"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:70px 40px 34px; box-sizing:border-box;">
+    <div style="max-width:900px; margin:0 auto;">
+      <div style="font-size:12px; letter-spacing:3px; text-transform:uppercase; color:#5F6165; margin-bottom:16px;">The Spectrum</div>
+      <h2 style="font-size:32px; margin:0 0 18px; font-weight:800; color:#101216;">Seven frequencies. From the ground under your feet to the edge of the observable universe.</h2>
+      <p style="font-size:16px; color:#4A4C50; max-width:700px; margin:0;">Every section below is color-coded to a chakra — not as mysticism, but as a map. Start wherever you are. Nobody lives in just one frequency.</p>
+    </div>
+  </div>
+
+  <div style="width:100%; box-sizing:border-box; background:#FBF1EC; padding:70px 40px;">
+    <div style="max-width:1160px; margin:0 auto;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px; margin-bottom:30px;">
+        <div>
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:10px;">
+            <span style="font-family:ui-monospace,Menlo,monospace; font-size:14px; color:#A8431F; font-weight:700;">01 / ROOT</span>
+            <span style="font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#6B6D72;">Body &amp; Earth</span>
+          </div>
+          <h3 style="font-size:26px; margin:0 0 10px; font-weight:800; color:#101216;">Get back in your body.</h3>
+          <p style="font-size:15px; color:#5F6165; max-width:560px; margin:0;">Grounding, movement, nature, and the kind of physical discomfort that resets everything else.</p>
+        </div>
+        <div style="font-family:ui-monospace,Menlo,monospace; font-size:34px; font-weight:800; color:#A8431F;">10</div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-bottom:24px;">
+        <div style="background:#FFFFFF; border:1px solid #F0E2D8; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Cold Plunge</div>
+          <div style="font-size:13px; color:#6B6D72;">Shock the system awake.</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #F0E2D8; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Barefoot Mile</div>
+          <div style="font-size:13px; color:#6B6D72;">Feel the ground for once.</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #F0E2D8; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Sleep Under Stars</div>
+          <div style="font-size:13px; color:#6B6D72;">No tent, if you can manage it.</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #F0E2D8; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Forest Bathing</div>
+          <div style="font-size:13px; color:#6B6D72;">Nowhere to be. Just the trees.</div>
+        </div>
+      </div>
+      <div style="font-size:14px; color:#8A6B5D; line-height:1.9;">Also: Campfire Night · Learn to Build a Fire · Fast for a Day · Carry Something Heavy · Walk Until You&rsquo;re Lost (Then Find Your Way Back) · Grow Something</div>
+    </div>
+  </div>
+
+  <div style="width:100%; box-sizing:border-box; background:#FBF4E9; padding:70px 40px;">
+    <div style="max-width:1160px; margin:0 auto;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px; margin-bottom:30px;">
+        <div>
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:10px;">
+            <span style="font-family:ui-monospace,Menlo,monospace; font-size:14px; color:#9C6416; font-weight:700;">02 / SACRAL</span>
+            <span style="font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#6B6D72;">Pleasure &amp; Creation</span>
+          </div>
+          <h3 style="font-size:26px; margin:0 0 10px; font-weight:800; color:#101216;">Make something. Feel something.</h3>
+          <p style="font-size:15px; color:#5F6165; max-width:560px; margin:0;">Play, flow, sensuality, and the kind of making that has no purpose except joy.</p>
+        </div>
+        <div style="font-family:ui-monospace,Menlo,monospace; font-size:34px; font-weight:800; color:#9C6416;">09</div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-bottom:24px;">
+        <div style="background:#FFFFFF; border:1px solid #F1E5D1; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Cook From Scratch</div>
+          <div style="font-size:13px; color:#6B6D72;">No recipe app. Just taste it.</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #F1E5D1; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Dance Alone in Your Room</div>
+          <div style="font-size:13px; color:#6B6D72;">Door locked. Full volume.</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #F1E5D1; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Flow State Session</div>
+          <div style="font-size:13px; color:#6B6D72;">One task, no notifications, two hours.</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #F1E5D1; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Slow Morning</div>
+          <div style="font-size:13px; color:#6B6D72;">No alarm. No agenda for an hour.</div>
+        </div>
+      </div>
+      <div style="font-size:14px; color:#8A7449; line-height:1.9;">Also: Make Something With Your Hands · Write Badly on Purpose · Finger Paint · Take a Day Off From Productivity · Play Like a Kid Again</div>
+    </div>
+  </div>
+
+  <div style="width:100%; box-sizing:border-box; background:#FAF6E7; padding:70px 40px;">
+    <div style="max-width:1160px; margin:0 auto;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px; margin-bottom:30px;">
+        <div>
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:10px;">
+            <span style="font-family:ui-monospace,Menlo,monospace; font-size:14px; color:#8A6F12; font-weight:700;">03 / SOLAR PLEXUS</span>
+            <span style="font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#6B6D72;">Will &amp; Power</span>
+          </div>
+          <h3 style="font-size:26px; margin:0 0 10px; font-weight:800; color:#101216;">Do the hard thing anyway.</h3>
+          <p style="font-size:15px; color:#5F6165; max-width:560px; margin:0;">Discipline, courage, and the confidence that only comes from proof.</p>
+        </div>
+        <div style="font-family:ui-monospace,Menlo,monospace; font-size:34px; font-weight:800; color:#8A6F12;">09</div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-bottom:24px;">
+        <div style="background:#FFFFFF; border:1px solid #F0EAC9; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Do the Thing You&rsquo;ve Been Avoiding</div>
+          <div style="font-size:13px; color:#6B6D72;">Today. Not Monday.</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #F0EAC9; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Say the Hard Thing</div>
+          <div style="font-size:13px; color:#6B6D72;">Kindly. But say it.</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #F0EAC9; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Run Until You Want to Stop</div>
+          <div style="font-size:13px; color:#6B6D72;">Then go three more minutes.</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #F0EAC9; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Set a Boundary</div>
+          <div style="font-size:13px; color:#6B6D72;">Out loud, to the person&rsquo;s face.</div>
+        </div>
+      </div>
+      <div style="font-size:14px; color:#8C7A3C; line-height:1.9;">Also: 30-Day Discipline Sprint · Ask for the Raise · Finish What You Started · Compete and Lose Gracefully · Negotiate for Yourself</div>
+    </div>
+  </div>
+
+  <div style="width:100%; box-sizing:border-box; background:#F0F5EF; padding:70px 40px;">
+    <div style="max-width:1160px; margin:0 auto;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px; margin-bottom:30px;">
+        <div>
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:10px;">
+            <span style="font-family:ui-monospace,Menlo,monospace; font-size:14px; color:#3F6B4C; font-weight:700;">04 / HEART</span>
+            <span style="font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#6B6D72;">Connection &amp; Love</span>
+          </div>
+          <h3 style="font-size:26px; margin:0 0 10px; font-weight:800; color:#101216;">Let someone matter to you.</h3>
+          <p style="font-size:15px; color:#5F6165; max-width:560px; margin:0;">Relationships, community, service — the part of being human that can&rsquo;t be done alone.</p>
+        </div>
+        <div style="font-family:ui-monospace,Menlo,monospace; font-size:34px; font-weight:800; color:#3F6B4C;">09</div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-bottom:24px;">
+        <div style="background:#FFFFFF; border:1px solid #DFEBE1; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Tell Someone You Love Them First</div>
+          <div style="font-size:13px; color:#6B6D72;">Don&rsquo;t wait for them to say it.</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #DFEBE1; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Write a Real Letter</div>
+          <div style="font-size:13px; color:#6B6D72;">Paper. Stamp. Mailbox.</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #DFEBE1; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Host a Dinner With No Phones</div>
+          <div style="font-size:13px; color:#6B6D72;">A basket by the door for everyone&rsquo;s.</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #DFEBE1; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Forgive Out Loud</div>
+          <div style="font-size:13px; color:#6B6D72;">Say it to the person, not about them.</div>
+        </div>
+      </div>
+      <div style="font-size:14px; color:#4F7A5D; line-height:1.9;">Also: Volunteer a Saturday · Reconnect With Someone You Ghosted · Hold Space for Grief · Adopt Something That Needs You · Show Up Uninvited (In a Good Way)</div>
+    </div>
+  </div>
+
+  <div style="width:100%; box-sizing:border-box; background:#EDF3F9; padding:70px 40px;">
+    <div style="max-width:1160px; margin:0 auto;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px; margin-bottom:10px;">
+        <div>
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:10px;">
+            <span style="font-family:ui-monospace,Menlo,monospace; font-size:14px; color:#2A5F9E; font-weight:700;">05 / THROAT</span>
+            <span style="font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#6B6D72;">Voice &amp; Truth</span>
+          </div>
+          <h3 style="font-size:26px; margin:0 0 10px; font-weight:800; color:#101216;">Say the thing. Broadcast yourself.</h3>
+          <p style="font-size:15px; color:#5F6165; max-width:560px; margin:0;">Honest communication, expression, and the courage to be heard. The frequency we&rsquo;re named for.</p>
+        </div>
+        <div style="font-family:ui-monospace,Menlo,monospace; font-size:34px; font-weight:800; color:#2A5F9E;">09</div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin:20px 0 24px;">
+        <div style="background:#FFFFFF; border:1px solid #D9E6F2; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Say the Unsaid Thing</div>
+          <div style="font-size:13px; color:#6B6D72;">It&rsquo;s been long enough.</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #D9E6F2; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Tell the Truth About How You&rsquo;re Doing</div>
+          <div style="font-size:13px; color:#6B6D72;">Next time someone asks.</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #D9E6F2; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Record Your Story</div>
+          <div style="font-size:13px; color:#6B6D72;">Just your phone. Just the truth.</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #D9E6F2; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Teach Someone Something</div>
+          <div style="font-size:13px; color:#6B6D72;">Whatever you actually know.</div>
+        </div>
+      </div>
+      <div style="font-size:14px; color:#466E9C; line-height:1.9;">Also: Sing in Public · Give a Toast · Speak a Language You&rsquo;re Learning · Debate Someone You Disagree With · Podcast Your Perspective</div>
+    </div>
+  </div>
+
+  <div style="width:100%; box-sizing:border-box; background:#F1EFF7; padding:70px 40px;">
+    <div style="max-width:1160px; margin:0 auto;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px; margin-bottom:30px;">
+        <div>
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:10px;">
+            <span style="font-family:ui-monospace,Menlo,monospace; font-size:14px; color:#5A4A95; font-weight:700;">06 / THIRD EYE</span>
+            <span style="font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#6B6D72;">Mind &amp; Insight</span>
+          </div>
+          <h3 style="font-size:26px; margin:0 0 10px; font-weight:800; color:#101216;">Sit still long enough to notice.</h3>
+          <p style="font-size:15px; color:#5F6165; max-width:560px; margin:0;">Stillness, reflection, and the quieter kind of clarity you can&rsquo;t scroll your way to.</p>
+        </div>
+        <div style="font-family:ui-monospace,Menlo,monospace; font-size:34px; font-weight:800; color:#5A4A95;">09</div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-bottom:24px;">
+        <div style="background:#FFFFFF; border:1px solid #E4DFF0; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Meditate 20 Minutes in Silence</div>
+          <div style="font-size:13px; color:#6B6D72;">No app. No voice but your own thoughts.</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #E4DFF0; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Unplug for 24 Hours</div>
+          <div style="font-size:13px; color:#6B6D72;">Tell people first. Then disappear.</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #E4DFF0; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Keep a Dream Journal</div>
+          <div style="font-size:13px; color:#6B6D72;">Write it down before you move.</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #E4DFF0; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Read Something That Rearranges You</div>
+          <div style="font-size:13px; color:#6B6D72;">Not another headline.</div>
+        </div>
+      </div>
+      <div style="font-size:14px; color:#685A9E; line-height:1.9;">Also: Do Nothing for an Hour · Journal Without Editing · Try a Breathwork Session · Sit With a Hard Question · Study Your Own Patterns</div>
+    </div>
+  </div>
+
+  <div style="width:100%; box-sizing:border-box; background:#F4F1FA; padding:70px 40px;">
+    <div style="max-width:1160px; margin:0 auto;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px; margin-bottom:30px;">
+        <div>
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:10px;">
+            <span style="font-family:ui-monospace,Menlo,monospace; font-size:14px; color:#7A5FA8; font-weight:700;">07 / CROWN</span>
+            <span style="font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#6B6D72;">Consciousness &amp; Cosmos</span>
+          </div>
+          <h3 style="font-size:26px; margin:0 0 10px; font-weight:800; color:#101216;">Remember how small and how lucky you are.</h3>
+          <p style="font-size:15px; color:#5F6165; max-width:560px; margin:0;">Where the body ends and the mind reaches past the atmosphere. The beyond, taken seriously.</p>
+        </div>
+        <div style="font-family:ui-monospace,Menlo,monospace; font-size:34px; font-weight:800; color:#7A5FA8;">10</div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-bottom:24px;">
+        <div style="background:#FFFFFF; border:1px solid #E7E0F4; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Stargaze Somewhere Truly Dark</div>
+          <div style="font-size:13px; color:#6B6D72;">Drive the hour it takes to lose the light pollution.</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #E7E0F4; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Track the ISS Overhead</div>
+          <div style="font-size:13px; color:#6B6D72;">Humans are up there right now.</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #E7E0F4; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Read About the Overview Effect</div>
+          <div style="font-size:13px; color:#6B6D72;">What seeing Earth from orbit does to astronauts.</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #E7E0F4; border-radius:10px; padding:22px; box-sizing:border-box;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px; color:#101216;">Watch the Sunrise in Silence</div>
+          <div style="font-size:13px; color:#6B6D72;">Phone face-down. Just watch it happen.</div>
+        </div>
+      </div>
+      <div style="font-size:14px; color:#7A68A3; line-height:1.9;">Also: Learn the Names of the Constellations · Listen to a SETI Broadcast · Plan a Trip to a Dark Sky Reserve · Apply for a Zero-G Flight · Contemplate Deep Time · Write Your Place in the Universe</div>
+    </div>
+  </div>
+
+  <div style="width:100%; box-sizing:border-box; padding:70px 40px; border-top:1px solid #ECEAE5;">
+    <div style="max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:30px;">
+      <div>
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+          <div style="width:10px; height:10px; border-radius:50%; background:#2F6FB0;"></div>
+          <span style="font-weight:700; font-size:15px; letter-spacing:2px; text-transform:uppercase; color:#101216;">Broadcast Human</span>
+        </div>
+        <div style="font-size:14px; color:#6B6D72;">The wisdom of doing.</div>
+      </div>
+      <div style="font-size:13px; color:#6B6D72; display:flex; gap:28px; flex-wrap:wrap;">
+        <span>The Spectrum</span><span>About</span><span>Contact</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var moods = {
+    stuck: { text: 'Walk Until You\u2019re Lost \u2014 Root', note: 'Get the body moving before the mind untangles itself.' },
+    restless: { text: 'Make Something With Your Hands \u2014 Sacral', note: 'Give the extra energy somewhere useful to go.' },
+    heavy: { text: 'Write a Real Letter \u2014 Heart', note: 'Heavy things get lighter once they\u2019re spoken or written down.' },
+    searching: { text: 'Sit With a Hard Question \u2014 Third Eye', note: 'Not every question needs an answer today.' },
+    numb: { text: 'Cold Plunge \u2014 Root', note: 'Shock the system back into feeling something.' },
+    alive: { text: 'Stargaze Somewhere Truly Dark \u2014 Crown', note: 'Spend tonight looking up instead of scrolling down.' }
+  };
+
+  var buttons = document.querySelectorAll('#mood-buttons .mood-btn');
+  var suggestionText = document.getElementById('suggestion-text');
+  var suggestionNote = document.getElementById('suggestion-note');
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-mood');
+      var mood = moods[key];
+      if (!mood) { return; }
+      buttons.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      suggestionText.textContent = mood.text;
+      suggestionNote.textContent = mood.note;
+    });
+  });
+})();
+</script>
+</body>
+</html>
