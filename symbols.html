@@ -42,7 +42,7 @@
   <div class="chips" id="chips"></div>
   <div id="grid"></div>
   <p id="none" hidden>Nothing matches yet. Try a simpler shape word, or <a href="mailto:crewscreative253@gmail.com?subject=Symbol%20to%20decode">send us the symbol</a>.</p>
-  <p class="note">Native and Inuit symbols belong to particular nations, and their own people are the authority on them. A dashed circle means we chose not to draw it. Symbols carry different meanings in different places and times, and many “ancient” meanings online are recent.</p>
+  <p class="note">Native and Inuit symbols belong to particular nations, and their own people are the authority on them. A dashed circle means we chose not to draw that symbol. Symbols carry different meanings in different places and times, and many “ancient” meanings online are recent.</p>
 </main>
 <dialog id="d" aria-labelledby="dn"><div class="g" id="dg"></div><h2 id="dn"></h2><h3>Meaning</h3><p id="dm"></p><h3>Origin</h3><p id="do"></p><h3>History</h3><p id="dh"></p><button id="close">Close</button></dialog>
 <script>
@@ -58,7 +58,7 @@
     ['Labyrinth',v('<path d="M32 58V20M32 58a26 26 0 1 1 7-1M25 50a19 19 0 1 1 20-3M32 44a12 12 0 1 0-9-21"/>'),'Ancient','maze spiral circle path','A journey inward and back out.','Mediterranean; the classical design appears more than 3,000 years ago.','Tied in Greek myth to the Minotaur. Laid into medieval church floors and walked today as meditation.'],
     ['Spiral triskele',v('<path d="M32 32c0-10 14-14 16-4s-12 12-12 2M32 32c9 5 6 19-4 17s-5-17 3-11M32 32c-9 5-20-5-13-12s17 4 8 8"/>'),'Celtic and Norse','three spiral celtic ireland','Motion and things in threes. No original explanation survives.','Carved at Newgrange in Ireland around 3200 BCE, long before the Celts.','Later common in Celtic art and widely read today as a Celtic symbol.'],
     ['Triquetra',v('<path d="M32 6C48 18 48 36 32 46C16 36 16 18 32 6ZM8 48C10 30 26 22 44 30C42 46 24 54 8 48ZM56 48C40 54 22 46 20 30C38 22 54 30 56 48Z"/>'),'Celtic and Norse','knot three celtic trinity','Unity of three things.','Found in early medieval art of northern Europe.','Used in Christian manuscripts and churches, often read as the Trinity. Many pagan meanings given to it today are modern.'],
-    ['Valknut',v('<path d="M32 4L46 28H18ZM20 30l14 24H6ZM44 30l14 24H30Z"/>'),'Celtic and Norse','triangle knot norse viking odin','Linked with the dead and perhaps with Odin.','Viking Age carvings in Scandinavia.','The name is modern and its first meaning is unknown.'],
+    ['Valknut',v('<path d="M32 6L48 34H16ZM22 24L38 52H6ZM42 24L58 52H26Z"/>'),'Celtic and Norse','triangle knot norse viking odin','Linked with the dead and perhaps with Odin.','Viking Age carvings in Scandinavia.','The name is modern and its first meaning is unknown.'],
     ['Thor’s hammer',v('<path d="M29 6h6v32h15v18l-18 4-18-4V38h15Z"/>'),'Celtic and Norse','hammer mjolnir norse viking thor','Strength, protection and blessing.','Norse: Mjölnir, the hammer of the thunder god.','Worn as small pendants in the Viking Age, sometimes in answer to Christian crosses. Revived by modern heathens.'],
     ['Latin cross',t('✝'),'Faith','cross christian','In Christianity, the death and resurrection of Jesus.','The Roman cross was a method of execution.','Early Christians used it sparingly; it became the main Christian sign after the 300s.'],
     ['Ichthys',v('<path d="M6 44C22 14 46 14 58 40M6 20c16 30 40 30 52 4"/>'),'Faith','fish christian jesus','A confession of faith in Jesus.','Early Christians. The Greek word for fish spells the initials of “Jesus Christ, God’s Son, Savior”.','Used in the catacombs, often said to be a secret sign. Popular again since the 1970s.'],
@@ -192,6 +192,7 @@
     ,['Eternal return (Nietzsche)',v('<path d="M32 32C20 16 6 20 6 32s14 16 26 0 26-12 26 0-14 16-26 0Z"/><circle cx="32" cy="32" r="28"/>'),'Philosophers','loop circle infinity philosopher philosophy','Could you will your life to repeat forever?','Friedrich Nietzsche, The Gay Science, 1882.','The idea is far older; he made it a test of how we live.']
     ,['Boulder (Camus)',v('<path d="M4 58L60 22v36Z"/><circle cx="26" cy="30" r="12"/>'),'Philosophers','rock hill sisyphus absurd philosopher philosophy','Finding meaning in the effort itself.','Albert Camus, The Myth of Sisyphus, 1942.','He asks us to picture Sisyphus happy.']
     ,['Phi (philosophy)',t('Φ'),'Philosophers','greek letter wisdom philosopher philosophy','A shorthand for philosophy.','The first letter of the Greek “philosophia”, love of wisdom.','Also used in mathematics for the golden ratio.']
+    ,['Triforce',v('<circle cx="32" cy="32" r="27" stroke-dasharray="6 7"/>'),'Video games','zelda nintendo game triforce hyrule','Power, wisdom and courage.','Nintendo’s The Legend of Zelda series, first released in 1986.','In the games’ mythology it is a sacred relic left by three goddesses, and much of the story turns on who holds it. Not drawn here: it belongs to Nintendo.']
   ];
   var group = 'All';
   ['All'].concat(S.map(function (s) { return s[2]; }).filter(function (g, i, a) { return a.indexOf(g) === i; })).forEach(function (g) {
