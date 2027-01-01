@@ -30,6 +30,23 @@
   ul.saved { text-align:left; font-size:14px; padding-left:18px; }
   .mood-btn { background:#FFFFFF; color:#4A4C50; border:1px solid #D9D7D2; padding:10px 20px; border-radius:100px; font-size:14px; font-weight:600; cursor:pointer; }
   .mood-btn.active { background:#2F6FB0; color:#FFFFFF; border-color:#2F6FB0; }
+  #hero { position:relative; height:clamp(600px,86vh,820px); overflow:hidden; background:#0B0C12; }
+  #hero .slide { position:absolute; inset:0; opacity:0; transition:opacity 1.2s; }
+  #hero .slide.on { opacity:1; }
+  #hero video, #hero img { width:100%; height:100%; object-fit:cover; display:block; }
+  #hero::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.25) 65%,rgba(0,0,0,.1)); }
+  #herotext { position:absolute; z-index:1; left:0; right:0; top:50%; transform:translateY(-50%); max-width:1160px; margin:0 auto; padding:0 40px; color:#fff; text-shadow:0 1px 12px rgba(0,0,0,.6); }
+  #herotext .kicker { font-size:12px; letter-spacing:3px; text-transform:uppercase; font-weight:700; margin-bottom:30px; }
+  #herotext h1 { font-size:clamp(36px,6vw,64px); line-height:1.1; margin:0 0 30px; font-weight:800; letter-spacing:-1px; color:#fff; }
+  #herotext p { font-size:19px; max-width:640px; margin:0 0 30px; }
+  #herotext .cta { display:flex; gap:24px; flex-wrap:wrap; align-items:center; }
+  #herotext .go { background:#2F6FB0; color:#fff; padding:14px 26px; border-radius:4px; font-size:15px; font-weight:700; text-decoration:none; text-shadow:none; }
+  #herotext span { font-family:ui-monospace,Menlo,monospace; font-size:13px; letter-spacing:.5px; }
+  #herobar { position:absolute; z-index:2; left:0; right:0; bottom:30px; display:flex; gap:12px; justify-content:center; align-items:center; }
+  #herobar .dot { width:12px; height:12px; padding:0; border-radius:50%; border:1px solid #fff; background:transparent; cursor:pointer; }
+  #herobar .dot[aria-current="true"] { background:#fff; }
+  #heropause { background:rgba(0,0,0,.35); color:#fff; border:1px solid rgba(255,255,255,.5); border-radius:100px; padding:6px 14px; font-size:13px; cursor:pointer; margin-left:12px; }
+  @media (max-width:600px) { #hero { height:700px; } #herotext { padding:0 24px; } #herotext p { font-size:17px; } }
 </style>
 </head>
 <body>
@@ -45,20 +62,20 @@
     </div>
   </div>
 
-  <div style="padding:60px 40px; box-sizing:border-box;">
-    <div style="max-width:900px; margin:0 auto;">
-      <div style="font-size:12px; letter-spacing:3px; text-transform:uppercase; color:#2A5F9E; font-weight:700; margin-bottom:22px;">A Cinematic Field Guide To Being Alive</div>
-      <h1 style="font-size:clamp(36px,6vw,64px); line-height:1.1; margin:0 0 26px; font-weight:800; letter-spacing:-1px; color:#101216;">The full spectrum<br>of being human.</h1>
-      <p style="font-size:19px; color:#4A4C50; max-width:640px; margin:0 0 34px; font-weight:400;">Broadcast Human is sixty-five ways to come alive — in your body, your relationships, your mind, and the sky above all of it. No app to download. No streak to keep. Just the next thing to go do.</p>
-      <div style="display:flex; gap:24px; flex-wrap:wrap; align-items:center;">
-        <a href="#start" style="background:#2F6FB0; color:#fff; border:none; padding:14px 26px; border-radius:4px; font-size:15px; font-weight:700; cursor:pointer;; text-decoration:none;">Start Somewhere ↓</a>
-        <span style="font-family:ui-monospace,Menlo,monospace; font-size:13px; color:#6B6D72; letter-spacing:0.5px;">7 FREQUENCIES · 65 EXPERIENCES · 1 LIFE</span>
-      </div>
+  <div id="hero" role="region" aria-roledescription="carousel" aria-label="Broadcast Human">
+    <div class="slide on"><video muted loop playsinline preload="metadata" poster="https://images.pexels.com/videos/13423306/lake-milky-way-mountains-night-13423306.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920" aria-label="The Milky Way turning over a mountain lake">
+      <source src="https://videos.pexels.com/video-files/13423306/13423306-hd_1280_720_24fps.mp4" type="video/mp4" media="(max-width:800px)">
+      <source src="https://videos.pexels.com/video-files/13423306/13423306-hd_1920_1080_24fps.mp4" type="video/mp4">
+    </video></div>
+    <div class="slide"><img src="https://images.pexels.com/photos/5194003/pexels-photo-5194003.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/5194003/pexels-photo-5194003.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/5194003/pexels-photo-5194003.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/5194003/pexels-photo-5194003.jpeg?auto=compress&cs=tinysrgb&w=2400 2400w" sizes="100vw" style="object-position:50% 30%;" alt="A person looking up at the Milky Way"></div>
+    <div class="slide"><img src="https://images.pexels.com/photos/2162455/pexels-photo-2162455.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/2162455/pexels-photo-2162455.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/2162455/pexels-photo-2162455.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/2162455/pexels-photo-2162455.jpeg?auto=compress&cs=tinysrgb&w=2400 2400w" sizes="100vw" alt="A person standing on a rocky point under the stars"></div>
+    <div id="herotext">
+      <div class="kicker">A Cinematic Field Guide To Being Alive</div>
+      <h1>The full spectrum<br>of being human.</h1>
+      <p>Broadcast Human is sixty-five ways to come alive — in your body, your relationships, your mind, and the sky above all of it. No app to download. No streak to keep. Just the next thing to go do.</p>
+      <div class="cta"><a class="go" href="#start">Start Somewhere ↓</a><span>7 FREQUENCIES · 65 EXPERIENCES · 1 LIFE</span></div>
     </div>
-  </div>
-
-  <div style="padding:0 40px 60px;">
-    <img class="photo" src="https://images.pexels.com/photos/5194003/pexels-photo-5194003.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/5194003/pexels-photo-5194003.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/5194003/pexels-photo-5194003.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w, https://images.pexels.com/photos/5194003/pexels-photo-5194003.jpeg?auto=compress&cs=tinysrgb&w=2400 2400w" sizes="100vw" style="object-position:50% 80%;" alt="A person looking up at the Milky Way">
+    <div id="herobar"><button type="button" class="dot" aria-label="Show slide 1"></button><button type="button" class="dot" aria-label="Show slide 2"></button><button type="button" class="dot" aria-label="Show slide 3"></button><button type="button" id="heropause">Pause</button></div>
   </div>
 
   <div id="start" style="width:100%; box-sizing:border-box; background:#F6F4EF; padding:60px 40px;">
@@ -549,6 +566,30 @@
       suggestionNote.textContent = mood.note;
     });
   });
+})();
+</script>
+<script>
+(function () {
+  var slides = document.querySelectorAll('#hero .slide'), dots = document.querySelectorAll('#herobar .dot');
+  var video = document.querySelector('#hero video'), button = document.getElementById('heropause');
+  var at = 0, timer, paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // the video slide stays longer than the stills
+  function run() {
+    clearTimeout(timer);
+    var playing = !paused && at === 0;
+    if (playing) { var p = video.play(); if (p) { p.catch(function () {}); } } else { video.pause(); }
+    if (!paused) { timer = setTimeout(function () { show(at + 1); }, at === 0 ? 14000 : 7000); }
+    button.textContent = paused ? 'Play' : 'Pause';
+  }
+  function show(n) {
+    at = n % slides.length;
+    slides.forEach(function (s, i) { s.classList.toggle('on', i === at); });
+    dots.forEach(function (d, i) { d.setAttribute('aria-current', i === at); });
+    run();
+  }
+  dots.forEach(function (d, i) { d.onclick = function () { show(i); }; });
+  button.onclick = function () { paused = !paused; run(); };
+  show(0);
 })();
 </script>
 </body>
