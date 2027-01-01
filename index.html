@@ -57,7 +57,9 @@
   #heropause { background:rgba(0,0,0,.35); color:#fff; border:1px solid rgba(255,255,255,.5); border-radius:100px; padding:6px 14px; font-size:13px; cursor:pointer; margin-left:12px; }
   @media (max-width:600px) { #hero { height:700px; } #herotext { padding:0 24px; } #herotext p { font-size:17px; } }
   .inside { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:16px; }
-  .inside a { display:flex; flex-direction:column; gap:12px; padding:30px; border-radius:8px; color:#FFFFFF; text-decoration:none; }
+  .inside a { display:flex; flex-direction:column; border-radius:8px; overflow:hidden; color:#FFFFFF; text-decoration:none; }
+  .inside img { width:100%; height:180px; object-fit:cover; display:block; }
+  .inside div { display:flex; flex-direction:column; gap:12px; padding:30px; }
   .inside strong { font-size:20px; } .inside span { font-size:15px; }
 </style>
 </head>
@@ -96,15 +98,17 @@
       <div style="font-size:12px; letter-spacing:3px; text-transform:uppercase; color:#4F5D66; margin-bottom:16px;">What’s Inside</div>
       <h2 style="font-size:28px; margin:0 0 30px; font-weight:700; color:#141A26;">Feel it, hear it, read it, go do it.</h2>
       <div class="inside">
-        <a href="#start" style="background:#35597D"><svg viewBox="0 0 44 44" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 38S6 28 6 17a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 11-16 21-16 21z"/></svg><strong>Check in</strong><span>Pick how you feel. Sixteen feelings, each with four things to try.</span></a>
-        <a href="#spectrum" style="background:#554A48"><svg viewBox="0 0 44 44" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h32M6 18h32M6 26h32M6 34h32"/></svg><strong>The Spectrum</strong><span>Sixty-five experiences across seven frequencies, from body to cosmos.</span></a>
-        <a href="#quick" style="background:#8A6428"><svg viewBox="0 0 44 44" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="22" r="17"/><path d="M22 12v10l7 5"/></svg><strong>Two-minute starts</strong><span>Breathe, step outside, write one true sentence.</span></a>
-        <a href="frequency.html" style="background:#232F5C"><svg viewBox="0 0 44 44" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h6l4-12 7 26 6-20 4 6h9"/></svg><strong>Frequency Room</strong><span>Tones with color and moving light, Rife tones, live voice view and guided practice.</span></a>
-        <a href="symbols.html" style="background:#52487A"><svg viewBox="0 0 44 44" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="22" r="18"/><path d="M22 7l13 23H9z"/></svg><strong>Symbol Library</strong><span>256 symbols with meaning, origin and history, plus picture matching.</span></a>
-        <a href="herbs.html" style="background:#2F5249"><svg viewBox="0 0 44 44" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 34C8 16 20 8 37 7c0 18-9 29-23 27M7 39c5-11 12-18 22-24"/></svg><strong>Herbal Library</strong><span>30 herbs by body system, with traditional uses and cautions. Education only.</span></a>
+        <a href="#start" style="background:#35597D"><img src="https://images.pexels.com/photos/14896252/pexels-photo-14896252.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A person sitting by a misty mountain lake" loading="lazy"><div><strong>Check in</strong><span>Pick how you feel. Sixteen feelings, each with four things to try.</span></div></a>
+        <a href="#spectrum" style="background:#554A48"><img src="https://images.pexels.com/videos/13423306/lake-milky-way-mountains-night-13423306.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="The Milky Way over a mountain lake" loading="lazy"><div><strong>The Spectrum</strong><span>Sixty-five experiences across seven frequencies, from body to cosmos.</span></div></a>
+        <a href="#quick" style="background:#8A6428"><img src="https://images.pexels.com/photos/397096/pexels-photo-397096.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A walker in a foggy forest" loading="lazy"><div><strong>Two-minute starts</strong><span>Breathe, step outside, write one true sentence.</span></div></a>
+        <a href="frequency.html" style="background:#232F5C"><img src="https://images.pexels.com/photos/3543711/pexels-photo-3543711.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Hands holding a singing bowl" loading="lazy"><div><strong>Frequency Room</strong><span>Tones with color and moving light, Rife tones, live voice view and guided practice.</span></div></a>
+        <a href="symbols.html" style="background:#52487A"><img src="https://images.pexels.com/photos/33776049/pexels-photo-33776049.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Egyptian hieroglyphs carved in stone" loading="lazy"><div><strong>Symbol Library</strong><span>256 symbols with meaning, origin and history, plus picture matching.</span></div></a>
+        <a href="herbs.html" style="background:#2F5249"><img src="https://images.pexels.com/photos/37655464/pexels-photo-37655464.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Chamomile flowers" loading="lazy"><div><strong>Herbal Library</strong><span>30 herbs by body system, with traditional uses and cautions. Education only.</span></div></a>
       </div>
     </div>
   </div>
+
+<img class="photo" src="https://images.pexels.com/photos/2026422/pexels-photo-2026422.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" srcset="https://images.pexels.com/photos/2026422/pexels-photo-2026422.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800 800w, https://images.pexels.com/photos/2026422/pexels-photo-2026422.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600 1600w, https://images.pexels.com/photos/2026422/pexels-photo-2026422.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=2400 2400w" sizes="100vw" alt="A hiker on a misty mountain path" loading="lazy">
 
   <div id="start" style="width:100%; box-sizing:border-box; background:#FFFFFF; padding:60px 40px;">
     <div style="max-width:900px; margin:0 auto;">
