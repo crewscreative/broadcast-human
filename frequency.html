@@ -58,6 +58,12 @@
   body.dark #roll { background:#15171C !important; }
   body.dark #about a, body.dark main a { color:#8DB8EE !important; }
   body.dark #viz, body.dark #scope { background:#000; }
+  #glance { margin-top:30px; } #glance summary { cursor:pointer; font-weight:700; }
+  #tones button, .card { display:block; width:100%; box-sizing:border-box; text-align:left; background:#F6F4EF; color:#101216; border:none; border-radius:10px; padding:16px 20px; margin-top:12px; }
+  #tones button { cursor:pointer; }
+  .card { padding:30px; margin:0 0 12px; } .card p { color:#101216; margin:0 0 16px; } .card p:last-child { margin:0; }
+  body.dark #tones button, body.dark .card { background:#15171C; color:#ECEAE5; }
+  body.dark .card p { color:#B9B8B3 !important; }
 </style>
 </head>
 <body>
@@ -71,6 +77,7 @@
       <h2 id="q"></h2>
       <div class="row" id="answers"></div>
     </div>
+    <details id="glance"><summary>All ten tones at a glance</summary><div id="tones"></div></details>
   </section>
   <section>
     <h2 id="match">Or pick your own</h2>
@@ -121,6 +128,10 @@
       <p id="gmeta" class="meta"></p>
       <p id="gthemes"></p>
       <p id="gaff" class="aff"></p>
+      <h3>Insight</h3>
+      <p id="gwhen"></p>
+      <p id="ginsight"></p>
+      <p id="gsound"></p>
       <h3>Guided practice</h3>
       <ol id="gsteps"></ol>
       <div id="pacer"><div id="orb" aria-hidden="true"></div><p id="cue" aria-live="polite">Breathe in for 4, out for 6.</p><button id="practice" type="button" class="pill">Start guided practice</button></div>
@@ -301,7 +312,7 @@
     if (i === shown) { return; }
     shown = i;
     $('gmeta').textContent = [d[0], 'Element: ' + d[1], 'Seed sound: ' + d[2], d[3], 'Closest piano note: ' + d[4]].join(' · ');
-    $('gthemes').textContent = d[5]; $('gaff').textContent = '“' + d[6] + '”'; $('gfig').textContent = SHAPES[i] + '. ' + d[7];
+    $('gthemes').textContent = d[5]; $('gwhen').textContent = MORE[i][0]; $('ginsight').textContent = MORE[i][1]; $('gsound').textContent = sound(f.hz); $('gaff').textContent = '“' + d[6] + '”'; $('gfig').textContent = SHAPES[i] + '. ' + d[7];
     $('gsteps').textContent = '';
     d[8].forEach(function (t) { var li = document.createElement('li'); li.textContent = t; $('gsteps').appendChild(li); });
     $('gprompt').textContent = d[9]; $('orb').style.background = f.c;
@@ -360,21 +371,73 @@
     if (still) { draw(0); }
   }
   function pill(text, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = 'pill'; b.textContent = text; b.onclick = fn; return b; }
+  // when to reach for it, and a way to look at it
+  var MORE = [
+    ['Try it when you feel scattered, rushed or unsettled, such as after travel or a long screen day.', 'Insight: steadiness usually comes from small dull things: food, sleep, a tidy corner, knowing what is paid. Pick one.'],
+    ['Try it when work and chores have squeezed out anything playful.', 'Insight: making something badly on purpose is a quick way past the inner editor.'],
+    ['Try it before a call, a decision or the task at the top of your list.', 'Insight: confidence often arrives after the first step, not before it.'],
+    ['Try it after conflict, during a lonely stretch, or when you have been hard on yourself.', 'Insight: notice whether giving or receiving is harder for you. The harder one is worth the practice.'],
+    ['Try it before a hard conversation, a presentation or writing something that matters.', 'Insight: a clear sentence is usually shorter than the one you rehearsed.'],
+    ['Try it when you have plenty of information and still feel unsure.', 'Insight: write down your hunch, then one fact that would prove it wrong.'],
+    ['Try it at the end of a day, or when life has started to feel very small.', 'Insight: awe can be ordinary: weather, a tree, someone’s skill.']
+  ];
+  var RIFE = [
+    { hz:727, note:'F♯', text:'One of the most repeated numbers in Rife lists. It sits between F and F♯ on the piano, closer to F♯.' },
+    { hz:787, note:'G', text:'Often listed alongside 727. To the ear it lands almost exactly on a G.' },
+    { hz:880, note:'A', text:'Also the musical A one octave above 440 Hz, the pitch many orchestras tune to.' }
+  ];
+  function sound(f) {
+    return 'The sound: ' + f + ' vibrations a second, about ' + Math.round(f * 120).toLocaleString() + ' in a two-minute session. Each wave is about ' + Math.round(34300 / f) + ' cm long in air. To hum along comfortably, try an octave down, near ' + Math.round(f / 2) + ' Hz.';
+  }
+  function line(box, text, bold) { var p = document.createElement('p'); p.textContent = text; if (bold) { p.style.fontWeight = '700'; } box.appendChild(p); }
+  function pick(f, title, why) { $('match').textContent = title; $('why').textContent = why; setHz(f); }
+  function show(f, title, why) { pick(f, title, why); if (!osc) { play(); } $('stage').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); }
+  var curious = false, chose = [], last3 = 0;
+  function restart() { step = 0; score = [0,0,0,0,0,0,0]; curious = false; chose = []; ask(); }
+  function result(box) {
+    var card = document.createElement('div'); card.className = 'card';
+    var go, title, why, hz2;
+    if (curious) {
+      var r = RIFE[[0, 0, 1, 2][last3]];
+      hz2 = r.hz; title = 'Rife tone, ' + r.hz + ' Hz'; why = 'A historical curiosity, not a treatment.';
+      $('q').textContent = 'Your match: ' + r.hz + ' Hz, a Rife tone';
+      line(card, 'You chose: ' + chose.join(' · '));
+      line(card, r.text);
+      line(card, sound(r.hz));
+      line(card, 'Where it comes from: Royal Raymond Rife’s frequency ideas of the 1920s and 30s. There is no reliable evidence that these tones treat anything, so enjoy it as a piece of history.');
+    } else {
+      var order = score.map(function (v, i) { return i; }).sort(function (x, y) { return score[y] - score[x] || x - y; });
+      var i = order[0], f = F[i], d = G[i], next = F[order[1]];
+      hz2 = f.hz; title = f.k + ', ' + f.hz + ' Hz'; why = f.act;
+      $('q').textContent = 'Your match: ' + f.k + ', ' + f.hz + ' Hz';
+      line(card, 'You chose: ' + chose.join(' · '));
+      line(card, d[5]);
+      line(card, '“' + d[6] + '”', true);
+      line(card, MORE[i][0] + ' ' + MORE[i][1]);
+      line(card, [d[0], 'Element: ' + d[1], 'Seed sound: ' + d[2], d[3]].join(' · '));
+      line(card, 'Start here: ' + d[8][0]);
+      line(card, 'Also close: ' + next.k + ', ' + next.hz + ' Hz (' + next.feel.toLowerCase() + ').');
+    }
+    box.appendChild(card);
+    go = pill('Play it and watch', function () { show(hz2, title, why); });
+    box.appendChild(go); box.appendChild(pill('Start over', restart));
+    pick(hz2, title, why);
+  }
   function ask() {
     var box = $('answers'); box.textContent = '';
-    if (step === Q.length) {
-      var f = F[score.indexOf(Math.max.apply(null, score))];
-      $('q').textContent = 'Your match: ' + f.k;
-      box.appendChild(pill('Start over', function () { step = 0; score = [0,0,0,0,0,0,0]; ask(); }));
-      $('match').textContent = f.k + ', ' + f.hz + ' Hz'; $('why').textContent = f.act; setHz(f.hz);
-      $('stage').scrollIntoView({ behavior:'smooth', block:'center' });
-      return;
-    }
+    if (step === Q.length) { result(box); return; }
     $('q').textContent = (step + 1) + ' of 3: ' + Q[step][0];
-    Q[step][1].forEach(function (a) {
-      box.appendChild(pill(a[0], function () { a[1].forEach(function (i) { score[i]++; }); step++; ask(); }));
+    var answers = Q[step][1];
+    if (step === 1) { answers = answers.concat([['Curious about old sound ideas (Rife tones)', null]]); }
+    answers.forEach(function (a, n) {
+      box.appendChild(pill(a[0], function () {
+        if (a[1]) { a[1].forEach(function (i) { score[i]++; }); } else { curious = true; }
+        chose.push(a[0]); last3 = n; step++; ask();
+      }));
     });
   }
+  F.forEach(function (f) { var b = document.createElement('button'); b.type = 'button'; b.textContent = f.hz + ' Hz · ' + f.k + ' · ' + f.feel; b.onclick = function () { show(f.hz, f.k + ', ' + f.hz + ' Hz', f.act); }; $('tones').appendChild(b); });
+  RIFE.forEach(function (r) { var b = document.createElement('button'); b.type = 'button'; b.textContent = r.hz + ' Hz · Rife tone, historical · ' + r.text; b.onclick = function () { show(r.hz, 'Rife tone, ' + r.hz + ' Hz', 'A historical curiosity, not a treatment.'); }; $('tones').appendChild(b); });
   F.forEach(function (f) { $('presets').appendChild(pill(f.k, function () { $('match').textContent = f.k + ', ' + f.hz + ' Hz'; $('why').textContent = f.act; setHz(f.hz); })); });
   $('dial').oninput = function () { setHz(this.value); };
   $('num').onchange = function () { setHz(this.value || hz); this.value = hz; };
