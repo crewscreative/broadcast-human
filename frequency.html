@@ -48,10 +48,24 @@
   #orb { width:110px; height:110px; margin:0 auto; border-radius:50%; transform:scale(.6); transition:transform 4s ease-in-out; }
   #journal { box-sizing:border-box; width:100%; font:inherit; padding:12px; border:1px solid #D9D7D2; border-radius:8px; margin-bottom:8px; }
   .note { font-size:14px; background:#F6F4EF; border-radius:10px; padding:20px; margin:60px 0 0; }
+  #lights { background:none; color:inherit; border:1px solid #D9D7D2; border-radius:100px; padding:6px 16px; font-size:14px; cursor:pointer; }
+  body.dark { background:#0B0C0F !important; color:#ECEAE5 !important; color-scheme:dark; }
+  body.dark header { border-color:#23252B; }
+  body.dark #lights { border-color:#3A3D45; }
+  body.dark p, body.dark #stage p, body.dark #pacer p, body.dark .note { color:#B9B8B3 !important; }
+  body.dark #stage, body.dark #stage:fullscreen { background:#111317 !important; border-color:#23252B; color:#ECEAE5; }
+  body.dark #full { color:#B9B8B3; }
+  body.dark .pill, body.dark input[type=number], body.dark textarea { background:#15171C !important; color:#ECEAE5; border-color:#3A3D45; }
+  body.dark .pill[aria-pressed="true"], body.dark #play { background:#ECEAE5 !important; color:#101216; border-color:#ECEAE5; }
+  body.dark #pacer, body.dark .note { background:#15171C; }
+  body.dark #roll { background:#15171C !important; }
+  body.dark #about a, body.dark main a { color:#8DB8EE !important; }
+  body.dark #viz, body.dark #scope { background:#08090B; }
 </style>
 </head>
 <body>
-<header><a class="brand" href="./">Broadcast Human</a><span class="row"><label class="bg">Background <input type="color" id="bg" value="#ffffff"></label><button type="button" class="pill" id="bgreset">Reset</button><a href="./">← Back to the field guide</a></span></header>
+<header><a class="brand" href="./">Broadcast Human</a><span class="row"><button id="lights" type="button" aria-pressed="false">Turn the lights down</button>
+  <label class="bg">Background <input type="color" id="bg" value="#ffffff"></label><button type="button" class="pill" id="bgreset">Reset</button><a href="./">← Back to the field guide</a></span></header>
 <main>
   <section>
     <h1>Frequency Room</h1>
@@ -528,7 +542,16 @@
     document.body.classList.toggle('tinted', hex !== '#ffffff');
     $('bg').value = hex;
   }
-  $('bg').oninput = function () { background(this.value); try { localStorage.setItem('bh-bg', this.value); } catch (e) {} };
+  function lights(down) {
+    document.body.classList.toggle('dark', down);
+    $('lights').textContent = down ? 'Turn the lights up' : 'Turn the lights down';
+    $('lights').setAttribute('aria-pressed', down);
+    try { localStorage.setItem('bh-dark', down ? '1' : ''); } catch (e) {}
+    drawRoll();
+  }
+  $('lights').onclick = function () { lights(!document.body.classList.contains('dark')); };
+  try { if (localStorage.getItem('bh-dark')) { lights(true); } } catch (e) {}
+  $('bg').oninput = function () { lights(false); background(this.value); try { localStorage.setItem('bh-bg', this.value); } catch (e) {} };
   $('bgreset').onclick = function () { background('#ffffff'); document.body.style.color = ''; try { localStorage.removeItem('bh-bg'); } catch (e) {} };
   try { var saved = localStorage.getItem('bh-bg'); if (/^#[0-9a-f]{6}$/i.test(saved)) { background(saved); } } catch (e) {}
   paint(); ask();
