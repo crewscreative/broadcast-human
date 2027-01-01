@@ -28,8 +28,16 @@
   textarea { width:100%; font:inherit; padding:12px; border:1px solid #D9D7D2; border-radius:8px; }
   .note { font-size:13px; color:#5F6165; }
   ul.saved { text-align:left; font-size:14px; padding-left:18px; }
-  .mood-btn { background:#FFFFFF; color:#4A4C50; border:1px solid #D9D7D2; padding:10px 20px; border-radius:100px; font-size:14px; font-weight:600; cursor:pointer; }
-  .mood-btn.active { background:#2F6FB0; color:#FFFFFF; border-color:#2F6FB0; }
+  .mood-btn { display:inline-flex; align-items:center; gap:8px; background:#FFFFFF; color:#101216; border:1px solid #D9D7D2; padding:10px 18px; border-radius:100px; font-size:14px; font-weight:600; cursor:pointer; }
+  .mood-btn i { width:12px; height:12px; border-radius:50%; background:var(--c); }
+  .mood-btn.active { background:var(--c); color:#FFFFFF; border-color:var(--c); }
+  .mood-btn.active i { background:#FFFFFF; }
+  #mood-panel { border-radius:10px; padding:30px; box-sizing:border-box; background:color-mix(in srgb, var(--c) 10%, #FFFFFF); border:1px solid color-mix(in srgb, var(--c) 35%, #FFFFFF); }
+  #mood-things { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:16px; margin-top:30px; }
+  .thing { background:#FFFFFF; border-radius:8px; border-top:4px solid var(--c); padding:20px; }
+  .thing h3 { font-size:18px; line-height:1.3; margin:6px 0; color:#101216; }
+  .thing p { font-size:15px; margin:0; color:#4A4C50; }
+  .thing span { font-size:11px; letter-spacing:2px; text-transform:uppercase; font-weight:700; }
   #hero { position:relative; height:clamp(600px,86vh,820px); overflow:hidden; background:#0B0C12; }
   #hero .slide { position:absolute; inset:0; opacity:0; transition:opacity 1.2s; }
   #hero .slide.on { opacity:1; }
@@ -84,17 +92,28 @@
       <div style="font-size:12px; letter-spacing:3px; text-transform:uppercase; color:#5F6165; margin-bottom:16px;">Where Are You Right Now?</div>
       <h2 style="font-size:28px; margin:0 0 30px; font-weight:700; color:#101216;">Tell us how it feels in there.</h2>
       <div id="mood-buttons" style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:30px;">
-        <button class="mood-btn active" data-mood="stuck">Stuck</button>
-        <button class="mood-btn" data-mood="restless">Restless</button>
-        <button class="mood-btn" data-mood="heavy">Heavy</button>
-        <button class="mood-btn" data-mood="searching">Searching</button>
-        <button class="mood-btn" data-mood="numb">Numb</button>
-        <button class="mood-btn" data-mood="alive">Alive</button>
+        <button type="button" class="mood-btn active" aria-pressed="true" data-mood="0" style="--c:#2F6FB0"><i></i>Stuck</button>
+        <button type="button" class="mood-btn" aria-pressed="false" data-mood="1" style="--c:#B4530F"><i></i>Restless</button>
+        <button type="button" class="mood-btn" aria-pressed="false" data-mood="2" style="--c:#4F5B7A"><i></i>Heavy</button>
+        <button type="button" class="mood-btn" aria-pressed="false" data-mood="3" style="--c:#5A4A95"><i></i>Searching</button>
+        <button type="button" class="mood-btn" aria-pressed="false" data-mood="4" style="--c:#0F6E78"><i></i>Numb</button>
+        <button type="button" class="mood-btn" aria-pressed="false" data-mood="5" style="--c:#A8431F"><i></i>Alive</button>
+        <button type="button" class="mood-btn" aria-pressed="false" data-mood="6" style="--c:#2E6B62"><i></i>Anxious</button>
+        <button type="button" class="mood-btn" aria-pressed="false" data-mood="7" style="--c:#A63D6B"><i></i>Lonely</button>
+        <button type="button" class="mood-btn" aria-pressed="false" data-mood="8" style="--c:#6B5B4B"><i></i>Tired</button>
+        <button type="button" class="mood-btn" aria-pressed="false" data-mood="9" style="--c:#A12B2B"><i></i>Angry</button>
+        <button type="button" class="mood-btn" aria-pressed="false" data-mood="10" style="--c:#3D5A80"><i></i>Overwhelmed</button>
+        <button type="button" class="mood-btn" aria-pressed="false" data-mood="11" style="--c:#8A5A00"><i></i>Bored</button>
+        <button type="button" class="mood-btn" aria-pressed="false" data-mood="12" style="--c:#5D5470"><i></i>Grieving</button>
+        <button type="button" class="mood-btn" aria-pressed="false" data-mood="13" style="--c:#3F6B4C"><i></i>Grateful</button>
+        <button type="button" class="mood-btn" aria-pressed="false" data-mood="14" style="--c:#7A6A00"><i></i>Hopeful</button>
+        <button type="button" class="mood-btn" aria-pressed="false" data-mood="15" style="--c:#6A3D9A"><i></i>Curious</button>
       </div>
-      <div style="background:#FFFFFF; border:1px solid #ECEAE5; border-radius:10px; padding:30px; display:flex; flex-direction:column; gap:10px; box-sizing:border-box;">
-        <div style="font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#6B6D72;">Try this</div>
-        <div id="suggestion-text" style="font-size:22px; font-weight:700; color:#101216;">Walk Until You&rsquo;re Lost — Root</div>
-        <div id="suggestion-note" style="font-size:15px; color:#4A4C50;">Get the body moving before the mind untangles itself.</div>
+      <div id="mood-panel" aria-live="polite">
+        <div id="mood-name" style="font-size:22px; font-weight:800;"></div>
+        <div id="suggestion-note" style="font-size:17px; color:#101216;"></div>
+        <div id="mood-things"></div>
+        <p id="mood-care" style="font-size:14px; color:#4A4C50; margin:30px 0 0;" hidden>If it feels like more than you can carry, talk to someone now. In the US, call or text <a href="tel:988" style="color:#2A5F9E; font-weight:700;">988</a>, any time.</p>
       </div>
     </div>
   </div>
@@ -543,30 +562,28 @@
 
 <script>
 (function () {
-  var moods = {
-    stuck: { text: 'Walk Until You\u2019re Lost \u2014 Root', note: 'Get the body moving before the mind untangles itself.' },
-    restless: { text: 'Make Something With Your Hands \u2014 Sacral', note: 'Give the extra energy somewhere useful to go.' },
-    heavy: { text: 'Write a Real Letter \u2014 Heart', note: 'Heavy things get lighter once they\u2019re spoken or written down.' },
-    searching: { text: 'Sit With a Hard Question \u2014 Third Eye', note: 'Not every question needs an answer today.' },
-    numb: { text: 'Cold Plunge \u2014 Root', note: 'Shock the system back into feeling something.' },
-    alive: { text: 'Stargaze Somewhere Truly Dark \u2014 Crown', note: 'Spend tonight looking up instead of scrolling down.' }
-  };
-
+  var moods = [{"n": "Stuck", "c": "#2F6FB0", "t": "Get the body moving before the mind untangles itself.", "care": false, "x": [{"a": "Walk Until You’re Lost", "f": "Root", "h": "Leave the usual route. Turn wherever looks new, then find your way back."}, {"a": "Do the Thing You’ve Been Avoiding", "f": "Solar Plexus", "h": "Give it ten minutes. Starting is the whole job."}, {"a": "Clean One Surface", "f": "Root", "h": "One table or one counter. Finish it completely."}, {"a": "Finish What You Started", "f": "Solar Plexus", "h": "Pick the smallest half-done thing and close it."}]}, {"n": "Restless", "c": "#B4530F", "t": "Give the extra energy somewhere useful to go.", "care": false, "x": [{"a": "Make Something With Your Hands", "f": "Sacral", "h": "Dough, clay, wood, paper. It doesn’t need to be good."}, {"a": "Dance Alone in Your Room", "f": "Sacral", "h": "Door closed, three songs, full volume."}, {"a": "Run Until You Want to Stop", "f": "Solar Plexus", "h": "Then go three more minutes, if your body says that’s fine."}, {"a": "Learn to Build a Fire", "f": "Root", "h": "Somewhere fires are allowed, with water beside you."}]}, {"n": "Heavy", "c": "#4F5B7A", "t": "Heavy things get lighter once they’re spoken or written down.", "care": true, "x": [{"a": "Write a Real Letter", "f": "Heart", "h": "Paper and pen. Sending it is optional."}, {"a": "Tell the Truth About How You’re Doing", "f": "Throat", "h": "Pick one safe person and skip “fine.”"}, {"a": "Forest Bathing", "f": "Root", "h": "Walk slowly among trees with nowhere to be."}, {"a": "Write One True Sentence", "f": "Throat", "h": "Just one. Start with “Right now I…”"}]}, {"n": "Searching", "c": "#5A4A95", "t": "Not every question needs an answer today.", "care": false, "x": [{"a": "Sit With a Hard Question", "f": "Third Eye", "h": "Write it at the top of a page and stay with it."}, {"a": "Meditate 20 Minutes in Silence", "f": "Third Eye", "h": "No app. Let thoughts come and go."}, {"a": "Teach Someone Something", "f": "Throat", "h": "Explaining what you know shows you what you care about."}, {"a": "Volunteer a Saturday", "f": "Heart", "h": "Being useful often answers what thinking can’t."}]}, {"n": "Numb", "c": "#0F6E78", "t": "Start with the senses. Feeling tends to follow.", "care": true, "x": [{"a": "Cold Shower", "f": "Root", "h": "Thirty seconds cool. Skip it if you have heart trouble."}, {"a": "Barefoot Mile", "f": "Root", "h": "Grass or sand. Notice every texture."}, {"a": "Cook From Scratch", "f": "Sacral", "h": "Smell it, taste it, adjust it."}, {"a": "Sing in Public", "f": "Throat", "h": "Or in the car with the windows down."}]}, {"n": "Alive", "c": "#A8431F", "t": "Use it. This is the good stuff.", "care": false, "x": [{"a": "Stargaze Somewhere Truly Dark", "f": "Crown", "h": "Give your eyes twenty minutes to adjust."}, {"a": "Tell Someone You Love Them First", "f": "Heart", "h": "Today, while it’s loud in you."}, {"a": "Record Your Story", "f": "Throat", "h": "Your phone, five minutes, this exact moment."}, {"a": "Play Like a Kid Again", "f": "Sacral", "h": "Swings, puddles, tag. No goal."}]}, {"n": "Anxious", "c": "#2E6B62", "t": "Slow the breath first. Decide things later.", "care": true, "x": [{"a": "Breathe for 2 Minutes", "f": "Third Eye", "h": "In for four, hold for four, out for six."}, {"a": "Step Outside Right Now", "f": "Root", "h": "Name five things you can see."}, {"a": "Write One True Sentence", "f": "Throat", "h": "Name the worry in plain words."}, {"a": "Carry Something Heavy", "f": "Root", "h": "A loaded bag and a slow walk. Keep it comfortable."}]}, {"n": "Lonely", "c": "#A63D6B", "t": "Small contact counts. You can go first.", "care": true, "x": [{"a": "Reconnect With Someone You Ghosted", "f": "Heart", "h": "“I’ve been thinking about you” is enough."}, {"a": "Host a Dinner With No Phones", "f": "Heart", "h": "Two guests and soup is a dinner party."}, {"a": "Show Up Uninvited (In a Good Way)", "f": "Heart", "h": "Drop off coffee. Don’t expect to come in."}, {"a": "Volunteer a Saturday", "f": "Heart", "h": "Work beside people and talk comes easier."}]}, {"n": "Tired", "c": "#6B5B4B", "t": "Rest is on the list too.", "care": false, "x": [{"a": "Slow Morning", "f": "Sacral", "h": "No alarm, no agenda for the first hour."}, {"a": "Unplug for 24 Hours", "f": "Third Eye", "h": "Tell people first. Even one evening helps."}, {"a": "Take a Day Off From Productivity", "f": "Sacral", "h": "Nothing to show for it. That’s the point."}, {"a": "Sleep Under Stars", "f": "Root", "h": "A backyard counts."}]}, {"n": "Angry", "c": "#A12B2B", "t": "Let it move through the body before it comes out of your mouth.", "care": true, "x": [{"a": "Run Until You Want to Stop", "f": "Solar Plexus", "h": "Let your feet take the first wave."}, {"a": "Write Badly on Purpose", "f": "Sacral", "h": "Every unfair word. Then tear it up."}, {"a": "Set a Boundary", "f": "Solar Plexus", "h": "Once you’re calm: one clear sentence."}, {"a": "Say the Hard Thing", "f": "Solar Plexus", "h": "Kindly. About what happened, not who they are."}]}, {"n": "Overwhelmed", "c": "#3D5A80", "t": "Make the world smaller for ten minutes.", "care": true, "x": [{"a": "Clean One Surface", "f": "Root", "h": "Ignore the rest of the room."}, {"a": "Flow State Session", "f": "Sacral", "h": "One task, notifications off, a timer."}, {"a": "Breathe for 2 Minutes", "f": "Third Eye", "h": "Longer out than in."}, {"a": "Set a Boundary", "f": "Solar Plexus", "h": "Say no to one thing this week."}]}, {"n": "Bored", "c": "#8A5A00", "t": "Boredom is spare energy asking for a target.", "care": false, "x": [{"a": "Finger Paint", "f": "Sacral", "h": "Yes, really."}, {"a": "Speak a Language You’re Learning", "f": "Throat", "h": "Order something, or narrate your kitchen."}, {"a": "Grow Something", "f": "Root", "h": "A jar, some soil, a few herb seeds."}, {"a": "30-Day Discipline Sprint", "f": "Solar Plexus", "h": "One small daily rule. Day one is today."}]}, {"n": "Grieving", "c": "#5D5470", "t": "There’s no schedule for this. Go gently.", "care": true, "x": [{"a": "Hold Space for Grief", "f": "Heart", "h": "Sit with it. Tears don’t need fixing."}, {"a": "Record Your Story", "f": "Throat", "h": "Tell one memory of who or what you lost."}, {"a": "Write a Real Letter", "f": "Heart", "h": "Write to them."}, {"a": "Forest Bathing", "f": "Root", "h": "Quiet company that asks nothing of you."}]}, {"n": "Grateful", "c": "#3F6B4C", "t": "Say it out loud while you feel it.", "care": false, "x": [{"a": "Text “Thinking of You”", "f": "Heart", "h": "Send it to the first face that comes to mind."}, {"a": "Write a Real Letter", "f": "Heart", "h": "Thank someone for something specific."}, {"a": "Cook From Scratch", "f": "Sacral", "h": "Then share it."}, {"a": "Give a Toast", "f": "Throat", "h": "At dinner tonight. Keep it short."}]}, {"n": "Hopeful", "c": "#7A6A00", "t": "Give it somewhere to land.", "care": false, "x": [{"a": "Ask for the Raise", "f": "Solar Plexus", "h": "Write down three things you’ve done well first."}, {"a": "Grow Something", "f": "Root", "h": "Plant for a future you expect to see."}, {"a": "Say the Unsaid Thing", "f": "Throat", "h": "It’s been long enough."}, {"a": "Adopt Something That Needs You", "f": "Heart", "h": "A plant counts. A pet is a years-long yes."}]}, {"n": "Curious", "c": "#6A3D9A", "t": "Follow it before you talk yourself out of it.", "care": false, "x": [{"a": "Look Up Tonight", "f": "Crown", "h": "Find one thing in the sky and learn its name."}, {"a": "Debate Someone You Disagree With", "f": "Throat", "h": "Ask more than you answer."}, {"a": "Podcast Your Perspective", "f": "Throat", "h": "Record ten minutes. Publishing can wait."}, {"a": "Sit With a Hard Question", "f": "Third Eye", "h": "What do you believe that you’ve never tested?"}]}];
+  var freq = { 'Root':'#A8431F', 'Sacral':'#9C6416', 'Solar Plexus':'#7A600D', 'Heart':'#3F6B4C', 'Throat':'#2A5F9E', 'Third Eye':'#5A4A95', 'Crown':'#7A3E8E' };
   var buttons = document.querySelectorAll('#mood-buttons .mood-btn');
-  var suggestionText = document.getElementById('suggestion-text');
-  var suggestionNote = document.getElementById('suggestion-note');
-
-  buttons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var key = btn.getAttribute('data-mood');
-      var mood = moods[key];
-      if (!mood) { return; }
-      buttons.forEach(function (b) { b.classList.remove('active'); });
-      btn.classList.add('active');
-      suggestionText.textContent = mood.text;
-      suggestionNote.textContent = mood.note;
+  var panel = document.getElementById('mood-panel'), things = document.getElementById('mood-things');
+  function add(parent, tag, text) { var el = document.createElement(tag); el.textContent = text; parent.appendChild(el); return el; }
+  function show(i) {
+    var mood = moods[i];
+    buttons.forEach(function (b, n) { b.classList.toggle('active', n === i); b.setAttribute('aria-pressed', n === i); });
+    panel.style.setProperty('--c', mood.c);
+    var name = document.getElementById('mood-name'); name.textContent = mood.n; name.style.color = mood.c;
+    document.getElementById('suggestion-note').textContent = mood.t;
+    document.getElementById('mood-care').hidden = !mood.care;
+    things.textContent = '';
+    mood.x.forEach(function (x) {
+      var card = add(things, 'div', ''); card.className = 'thing';
+      add(card, 'span', x.f).style.color = freq[x.f];
+      add(card, 'h3', x.a);
+      add(card, 'p', x.h);
     });
-  });
+  }
+  buttons.forEach(function (b, i) { b.addEventListener('click', function () { show(i); }); });
+  show(0);
 })();
 </script>
 <script>
