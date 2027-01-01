@@ -21,7 +21,10 @@
   .pill { background:#fff; color:#101216; border:1px solid #D9D7D2; border-radius:100px; padding:10px 20px; cursor:pointer; }
   .pill[aria-pressed="true"] { background:#101216; color:#fff; border-color:#101216; }
   #stage { border-radius:12px; padding:60px 24px; text-align:center; border:1px solid #ECEAE5; transition:background .6s; }
-  #dot { width:120px; height:120px; border-radius:50%; margin:0 auto 30px; transition:background .6s, box-shadow .6s; }
+  #viz { display:block; width:min(380px,100%); aspect-ratio:1; margin:0 auto 30px; }
+  #full { background:none; border:none; color:#4A4C50; text-decoration:underline; cursor:pointer; margin-top:16px; }
+  #stage:fullscreen { display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:0; overflow:auto; background:#fff !important; }
+  #stage:fullscreen #viz { width:min(70vh,90vw); }
   #hz { font-size:48px; font-weight:800; font-variant-numeric:tabular-nums; }
   #play { background:#101216; color:#fff; border:none; border-radius:4px; padding:14px 40px; font-weight:700; cursor:pointer; }
   label { display:block; font-size:14px; font-weight:700; margin:30px 0 8px; }
@@ -45,11 +48,12 @@
     <h2 id="match">Or pick your own</h2>
     <p id="why">Choose a color below, or turn the dial to any tone.</p>
     <div id="stage">
-      <div id="dot"></div>
+      <canvas id="viz" aria-hidden="true"></canvas>
       <div id="hz"></div>
       <p id="name"></p>
       <button id="play" type="button">Play</button>
       <p id="status" aria-live="polite" style="margin:16px 0 0;">Stopped</p>
+      <button id="full" type="button" hidden>Full screen</button>
     </div>
     <div class="row" id="presets" style="margin-top:30px;"></div>
     <label for="dial">Frequency (20 to 2000 Hz)</label>
@@ -90,14 +94,46 @@
   var $ = function (id) { return document.getElementById(id); };
   var hz = 528, wave = 'sine', mins = 2, ctx, osc, gain, timer, step = 0, score = [0,0,0,0,0,0,0];
 
+  var color = '#E1B000', energy = 0.25, phase = 0, last = 0;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cv = $('viz'), g = cv.getContext('2d');
+  // Slow, smooth motion only: nothing flashes. The shape follows the frequency and wave.
+  function draw(t) {
+    var dt = Math.min(0.05, (t - last) / 1000) || 0; last = t;
+    var size = Math.round(cv.clientWidth * (window.devicePixelRatio || 1));
+    if (cv.width !== size) { cv.width = cv.height = size; }
+    energy += ((osc ? 1 : 0.25) - energy) * (still ? 1 : dt * 1.5);
+    phase += dt * (0.15 + energy * 0.35);
+    var mid = size / 2, petals = 3 + Math.round(hz / 100);
+    g.clearRect(0, 0, size, size);
+    g.strokeStyle = g.fillStyle = color; g.lineWidth = size / 260;
+    for (var r = 0; r < 6; r++) {
+      var base = size * (0.1 + r * 0.06) * (1 + 0.04 * energy * Math.sin(phase * 2 - r * 0.7));
+      var depth = size * 0.028 * energy;
+      g.globalAlpha = 0.9 - r * 0.12;
+      g.beginPath();
+      for (var i = 0; i <= 360; i++) {
+        var a = i / 360 * Math.PI * 2;
+        var w = Math.sin(a * petals + phase * (r % 2 ? -1.6 : 1.6) + r);
+        if (wave === 'square') { w = Math.tanh(w * 3); }
+        var d = base + w * depth;
+        g[i ? 'lineTo' : 'moveTo'](mid + d * Math.cos(a), mid + d * Math.sin(a));
+      }
+      g.closePath(); g.stroke();
+    }
+    g.globalAlpha = 1; g.beginPath(); g.arc(mid, mid, size * (0.04 + 0.015 * energy), 0, Math.PI * 2); g.fill();
+  }
+  function loop(t) { draw(t); requestAnimationFrame(loop); }
+
   function near() { return F.reduce(function (a, b) { return Math.abs(b.hz - hz) < Math.abs(a.hz - hz) ? b : a; }); }
   function level() { return ($('vol').value / 100) * (wave === 'square' ? 0.06 : 0.2); }
   function paint() {
     var f = near(), exact = f.hz === hz;
     $('hz').textContent = hz + ' Hz';
     $('name').textContent = exact ? f.k + ' · ' + f.feel : 'Your own tone · color borrowed from ' + f.k;
-    $('dot').style.background = f.c; $('dot').style.boxShadow = '0 0 60px ' + f.c;
+    color = f.c;
     $('stage').style.background = f.c + '14';
+    if (still) { draw(0); }
     $('dial').value = hz; if (document.activeElement !== $('num')) { $('num').value = hz; }
     [].forEach.call($('presets').children, function (b, i) { b.setAttribute('aria-pressed', F[i].hz === hz); });
     if (osc) { osc.frequency.setTargetAtTime(hz, ctx.currentTime, 0.05); }
@@ -107,6 +143,7 @@
     clearTimeout(timer);
     if (osc) { gain.gain.setTargetAtTime(0, ctx.currentTime, 0.1); osc.stop(ctx.currentTime + 0.5); osc = null; }
     $('play').textContent = 'Play'; $('status').textContent = msg || 'Stopped';
+    if (still) { draw(0); }
   }
   function play() {
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
@@ -117,6 +154,7 @@
     osc.connect(gain); gain.connect(ctx.destination); osc.start();
     timer = setTimeout(function () { stop('Session complete.'); }, mins * 60000);
     $('play').textContent = 'Stop'; $('status').textContent = 'Playing for ' + mins + ' minutes';
+    if (still) { draw(0); }
   }
   function pill(text, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = 'pill'; b.textContent = text; b.onclick = fn; return b; }
   function ask() {
@@ -148,9 +186,15 @@
       };
     });
   }
-  choose('waves', function (b) { wave = b.getAttribute('data-w'); });
+  choose('waves', function (b) { wave = b.getAttribute('data-w'); if (still) { draw(0); } });
   choose('mins', function (b) { mins = +b.getAttribute('data-m'); });
+  if ($('stage').requestFullscreen) {
+    $('full').hidden = false;
+    $('full').onclick = function () { if (document.fullscreenElement) { document.exitFullscreen(); } else { $('stage').requestFullscreen(); } };
+    document.addEventListener('fullscreenchange', function () { $('full').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; if (still) { draw(0); } });
+  }
   paint(); ask();
+  if (still) { draw(0); } else { requestAnimationFrame(loop); }
 })();
 </script>
 </body>
